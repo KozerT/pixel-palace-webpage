@@ -1,9 +1,18 @@
 :root {
   /* Colors below could be removed, it's a for a testing purpose to see that shadows and opacity works*/
   --color-primary: #f5d63d;
+  --color-on-primary: #393000;
   --color-arcade-purple: #7b52ff;
+  --color-arcade-cyan: #22d3ee;
   --color-surface: #161120;
   --color-surface-low: #1e1928;
+  --color-surface-lowest: #110c1a;
+  --color-surface-container: #221d2d;
+  --color-surface-high: #2d2737;
+  --color-on-surface: #e9def5;
+  --color-on-suface-variant: #cec6ad;
+  --color-outline: #98907a;
+
 
   /* Relative colors for opacity: */
   --color-surface-35: rgb(from var(--color-surface) r g b / 35%); /* overlay */
