@@ -46,6 +46,8 @@ h1 {
   color: var(--color-primary);
   /* TODO: remove later, for testing registered shadow  */
   text-shadow: var(--shadow-5);
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-28);
 }
 
 header {
