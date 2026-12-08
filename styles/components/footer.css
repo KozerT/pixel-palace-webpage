@@ -1,15 +1,26 @@
-.footer {
+footer {
     gap: 4px;
     border: 1px;
     background-color: var(--color-surface-lowest);
-    position: fixed;
+    position: static;
     display: flex;
     align-items: center;
+    flex-direction: column;
     justify-content: center;
+    padding: var(--space-20, --space-24, --space-20, --space-24);
 }
 
 .copy {
     font-family: var(--font-sans);
-    font-size: var(--font-size-21);
+    font-size: var(--font-size-12);
     color: var(--color-primary);
+    font-weight: 600;
+}
+
+footer p {
+
+    font-weight: 400;
+    font-family: var(--font-sans);
+    color: var(--color-on-surface-variant);
+    font-size: var(--font-size-14);
 }
