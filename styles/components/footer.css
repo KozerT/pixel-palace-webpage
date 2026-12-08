@@ -1,0 +1,15 @@
+.footer {
+    gap: 4px;
+    border: 1px;
+    background-color: var(--color-surface-lowest);
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copy {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-21);
+    color: var(--color-primary);
+}
