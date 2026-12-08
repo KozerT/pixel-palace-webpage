@@ -1,5 +1,9 @@
 /* Our styles goes here */
-
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+}
 @media (min-width: 768px) {
   /* For mobile first approach */
 }
