@@ -1,13 +1,3 @@
-//  <!-- <a href="./index.html" class="header-nav-link" aria-current="page"
-//             >Home</a
-//           >
-//           <a href="./pages/platformers.html" class="header-nav-link"
-//             >Platformers</a
-//           >
-//           <a href="./pages/shooters.html" class="header-nav-link">Shooters</a>
-//           <a href="./pages/puzzle.html" class="header-nav-link">Puzzle</a>
-//           <a href="./pages/about-us.html" class="header-nav-link">About us</a> -->
-
 const ROOT = document.body.id === "home" ? "./" : "../"
 
 export const PAGES = {
@@ -33,3 +23,29 @@ const createLinks = (nav, linkCLass) => {
 createLinks(document.getElementById("desktop-nav"), "header-nav-link")
 
 createLinks(document.getElementById("mobile-menu"), "mobile-menu-link")
+
+//  <button
+//       class="mobile-menu-btn"
+//       id="mobile-menu-btn"
+//       type="button"
+//       aria-label="Menu"
+//       aria-controls="mobile-menu"
+//       popovertarget="mobile-menu"
+//     >
+//       <!-- <span class="mobile-btn-bar" aria-hidden="true"></span>
+//       <span class="mobile-btn-bar" aria-hidden="true"></span>
+//       <span class="mobile-btn-bar" aria-hidden="true"></span> -->
+//     </button>
+
+const createMenuBars = (button) => {
+  if (!button) return
+
+  for (let i = 0; i < 3; i++) {
+    const bar = document.createElement("span")
+    bar.className = "mobile-btn-bar"
+    bar.setAttribute("aria-hidden", true)
+    button.append(bar)
+  }
+}
+
+createMenuBars(document.querySelector(".mobile-menu-btn"))
