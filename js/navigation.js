@@ -20,10 +20,6 @@ const createLinks = (nav, linkCLass) => {
   })
 }
 
-createLinks(document.getElementById("desktop-nav"), "header-nav-link")
-
-createLinks(document.getElementById("mobile-menu"), "mobile-menu-link")
-
 const createMenuBars = (button) => {
   if (!button) return
 
@@ -35,16 +31,17 @@ const createMenuBars = (button) => {
   }
 }
 
-createMenuBars(document.querySelector(".mobile-menu-btn"))
-
-//    <!-- <a href="./index.html" class="header-nav-link" aria-current="page"
-//             >Home</a
-//           >
-
 const markCurrentPage = () => {
   document.querySelectorAll(`.nav-${document.body.id}`).forEach((link) => {
     link.setAttribute("aria-current", "page")
   })
 }
 
-markCurrentPage()
+export const renderNavigation = () => {
+  createLinks(document.getElementById("desktop-nav"), "header-nav-link")
+  createLinks(document.getElementById("mobile-menu"), "mobile-menu-link")
+  createMenuBars(document.querySelector(".mobile-menu-btn"))
+  markCurrentPage()
+}
+
+renderNavigation()
