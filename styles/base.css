@@ -14,8 +14,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  /* TODO: remove later, for testing purpose only  */
-  background-color: rgb(183, 183, 206);
+  background-color: var(--color-surface);
 }
 
 main {
@@ -48,18 +47,4 @@ h1 {
   text-shadow: var(--shadow-5);
   font-family: var(--font-pixel);
   font-size: var(--font-size-28);
-}
-
-header {
-  border: 1px solid var(--color-surface);
-  border-radius: var(--radius-6);
-  background-color: var(--color-surface-35);
-  box-shadow: var(--shadow-2xl);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-  margin: 32px;
 }
