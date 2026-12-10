@@ -5,7 +5,7 @@ export const PAGES = {
   platformers: { name: "Platformers", url: `${ROOT}pages/platformers.html` },
   shooters: { name: "Shooters", url: `${ROOT}pages/shooters.html` },
   puzzle: { name: "Puzzle", url: `${ROOT}pages/puzzle.html` },
-  aboutUs: { name: "About us", url: `${ROOT}pages/about-us.html` },
+  about: { name: "About us", url: `${ROOT}pages/about-us.html` },
 }
 
 const createLinks = (nav, linkCLass) => {
@@ -24,19 +24,6 @@ createLinks(document.getElementById("desktop-nav"), "header-nav-link")
 
 createLinks(document.getElementById("mobile-menu"), "mobile-menu-link")
 
-//  <button
-//       class="mobile-menu-btn"
-//       id="mobile-menu-btn"
-//       type="button"
-//       aria-label="Menu"
-//       aria-controls="mobile-menu"
-//       popovertarget="mobile-menu"
-//     >
-//       <!-- <span class="mobile-btn-bar" aria-hidden="true"></span>
-//       <span class="mobile-btn-bar" aria-hidden="true"></span>
-//       <span class="mobile-btn-bar" aria-hidden="true"></span> -->
-//     </button>
-
 const createMenuBars = (button) => {
   if (!button) return
 
@@ -49,3 +36,15 @@ const createMenuBars = (button) => {
 }
 
 createMenuBars(document.querySelector(".mobile-menu-btn"))
+
+//    <!-- <a href="./index.html" class="header-nav-link" aria-current="page"
+//             >Home</a
+//           >
+
+const markCurrentPage = () => {
+  document.querySelectorAll(`.nav-${document.body.id}`).forEach((link) => {
+    link.setAttribute("aria-current", "page")
+  })
+}
+
+markCurrentPage()
