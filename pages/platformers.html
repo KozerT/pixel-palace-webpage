@@ -3,24 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href="../assets/fonts/press-start-2p/PressStart2P-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="../styles/main.css" />
+    <script type="module" src="../js/navigation.js"></script>
     <script type="module" src="../js/index.js"></script>
     <title>Document</title>
   </head>
-  <body>
-    <header class="container">
-      <h1>I AM TEST on a Platformers</h1>
-      <nav class="nav-menu">
-        <a href="../index.html">Home</a>
-        <a href="../pages/shooters.html">Shooters</a>
-        <a href="../pages/about-us.html">About us</a>
-        <a href="../pages/platformers.html">Platformers</a>
-        <a href="../pages/puzzle.html">Puzzle</a>
-      </nav>
+  <body id="platformers">
+    <header class="page-header">
+      <div class="container header-bar">
+        <a href="#main" aria-label="Pixel Palace, home" class="page-logo"
+          >retro.arcade</a
+        >
+        <nav
+          class="header-nav"
+          id="desktop-nav"
+          aria-label="Website navigation"
+        ></nav>
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Menu"
+          aria-controls="mobile-menu"
+          popovertarget="mobile-menu"
+        ></button>
+        <nav
+          class="mobile-menu"
+          id="mobile-menu"
+          popover
+          aria-label="Menu Items"
+        ></nav>
+      </div>
     </header>
     <main class="container"></main>
     <footer>
-          <div class="copy">RETRO.ARCADE © · GAME ON!</div>
+      <div class="copy">RETRO.ARCADE © · GAME ON!</div>
       <p>The classic gaming exhibition</p>
     </footer>
   </body>
