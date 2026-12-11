@@ -82,7 +82,7 @@
 
 .mobile-btn-bar {
   display: block;
-  background-color: var(--color-on-surface);
+  background-color: currentColor;
   width: 20px;
   height: 2px;
   transition:
