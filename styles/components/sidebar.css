@@ -1,103 +1,68 @@
 .games {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
 }
 
 .side-button {
-    width: 100%;
-    padding: var(--space-12) var(--space-16) var(--space-12) var(--space-16);
-    background-color: var(--color-surface-container);
-    border: 1px solid var(--color-surface-high);
-    border-radius: var(--space-4);
-    color: var(--color-on-surface);
+  width: 100%;
+  padding: var(--space-12) var(--space-16) var(--space-12) var(--space-16);
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-surface-high);
+  border-radius: var(--space-4);
+  color: var(--color-on-surface);
 
-
-    &:hover {
+  &:hover {
     border: 1px solid var(--color-arcade-purple);
-}
+  }
 
-    &:focus {
-        border: 1px solid var(--color-primary);
-        color: var(--color-primary);
-    }
+  &:focus {
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
 }
 
 .side-btn-text {
-    display: flex;
-    font-family: var(--font-pixel);
-    text-align: left;
-    font-size: var(--space-12);
+  display: flex;
+  font-family: var(--font-pixel);
+  text-align: left;
+  font-size: var(--space-12);
 }
 
-
 .game-selector {
-    position: relative;
-    width: 100%;
-    flex: 1;
-    flex-wrap: wrap;
+  position: relative;
+  width: 100%;
+  flex: 1;
+  flex-wrap: wrap;
 }
 
 .select-game {
-    font-family: var(--font-pixel);
-    font-weight: 400;
-    font-size: var(--space-12);
-    line-height: var(--space-16);
-    padding-bottom: var(--space-12);
-    color: var(--color-on-surface);
-}
-.game-showcase-intro {
-    display: flex;
-    padding: var(--space-16);
-    align-items: center;
-    flex: 2;
-    display: none;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: var(--space-12);
+  line-height: var(--space-16);
+  padding-bottom: var(--space-12);
+  color: var(--color-on-surface);
 }
 
-.background-overlay {
-    background-color: var(--color-surface-35);
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    
-}
-
-.game-selector, 
-.game-showcase-intro {
-    position: relative;
-    z-index: 2;
-}
-
-.showcase-greeting {
-    font-family: var(--font-pixel);
-    color: var(--color-primary);
-    text-shadow: var(--shadow-4);
-
+.game-selector {
+  position: relative;
+  z-index: 2;
 }
 
 .game-selector-background {
-    display: flex;
-    background-color: var(--color-surface-high);
-    background-image: url("/pixel-palace-webpage/assets/images/Neonretro-grid-image.png");
-    background-position: 50%;
-    background-size: cover;
-    position: relative;
-    width: 100%;
-    padding: var(--space-40) var(--space-32);
-}
-
-.game-showcase {
+  display: flex;
+  background-color: var(--color-surface-high);
+  background-image: url("../../assets/images/neonretro-grid-image.png");
+  background-position: 50%;
+  background-size: cover;
+  position: relative;
+  width: 100%;
+  padding: var(--space-40) var(--space-32);
 }
 
 @media (min-width: 768px) {
-    .game-showcase-intro {
-        display: flex;
-        width: auto;
-        text-align: center;
-    }
-
-
-    .games {
-     width: 100%;
-    }
+  .games {
+    width: 100%;
+  }
 }
