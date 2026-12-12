@@ -8,7 +8,7 @@
 .game-selector-background {
   display: flex;
   background-color: var(--color-surface-high);
-  background-image: url("../../assets/images/neonretro-grid-image.png");
+  background-image: url("../../assets/images/Neonretro-grid-image.png");
   background-position: 50%;
   background-size: cover;
   position: relative;
