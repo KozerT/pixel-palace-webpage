@@ -18,11 +18,11 @@
   justify-content: space-between;
   gap: var(--space-12);
   padding: var(--space-20) var(--space-16);
+  flex-wrap: wrap;
 }
 
 .page-logo {
   font-family: var(--font-pixel);
-  font-size: var(--font-size-20);
   color: var(--color-primary);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -166,7 +166,7 @@
   }
 
   .page-logo {
-    font-size: var(--font-size-32);
+    font-size: clamp(var(--font-size-20), 2.5vw, var(--font-size-32));
     letter-spacing: 1.2px;
   }
 
