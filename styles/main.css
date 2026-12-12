@@ -8,3 +8,4 @@
 @import url("components/footer.css") layer(component);
 @import url("components/button.css") layer(components);
 @import url("components/navigation.css") layer(components);
+@import url("components/hero.css") layer(components);

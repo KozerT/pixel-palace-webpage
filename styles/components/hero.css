@@ -1,0 +1,24 @@
+.hero-ex {
+    background-color: var(--color-surface-low);
+    color: var(--color-on-surface);
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    font-family: var(--font-pixel);
+}
+
+.hero-copy {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-16);
+    gap: var(--space-16);
+    font-size: var(--font-size-11);
+}
+
+@media screen and (min-width: 768px) {
+    .hero-copy {
+        position: absolute;
+        align-items: start;
+        
+    }
+}
