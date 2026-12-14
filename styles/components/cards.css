@@ -1,0 +1,95 @@
+.game-showcase-section {
+  position: relative;
+  gap: var(--space-32px);
+}
+
+.game-showcase {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  background-image: url("../../assets/images/neonretro-grid-image.png");
+}
+
+.game-image-wrapper,
+img {
+  border-radius: 4px;
+}
+
+.release-year-badge {
+  padding: var(--space-4);
+  margin: 4px;
+  border: 6px solid var(--color-surface-high);
+  border-radius: var(--radius-full);
+  width: 18%;
+
+  display: flex;
+  font-size: var(--font-size-14);
+  color: aliceblue;
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-high);
+  justify-content: center;
+}
+
+.game-description-wrapper {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-16);
+  color: var(--color-on-surface-variant);
+  line-height: var(--space-20);
+
+  max-width: 320px;
+  max-height: 100px;
+}
+
+.detail-navigation {
+  padding: var(--space-8);
+}
+
+.icon-back {
+  content: url(../../assets/images/icon-back-arrow.svg);
+  width: var(--space-14);
+  height: var(--space-14);
+}
+
+.game-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.read-more-btn {
+  background-color: var(--color-primary);
+  padding: var(--space-10) var(--space-24) var(--space-10) var(--space-24);
+  border-radius: var(--space-4);
+  border: none;
+}
+
+.read-more-icon {
+  content: url(../../assets/images/icon-read-more.svg);
+}
+
+.back-button {
+  background-color: transparent;
+  border: none;
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-16);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+h2 {
+  text-shadow: var(--shadow-4);
+  color: var(--color-primary);
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-20);
+  padding: var(--space-12);
+}
+
+.game-card {
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  width: 85%;
+  position: relative;
+}
