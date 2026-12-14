@@ -11,7 +11,7 @@ if (page === "platformers") {
   genre = "puzzle"
 }
 
-const filteredGames = allGames(genre)
+const filteredGames = allGames.filter((game) => game.genre === genre)
 
 filteredGames.forEach((game) => {
   console.log(game.title)
