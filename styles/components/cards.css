@@ -10,6 +10,10 @@
   display: flex;
   justify-content: center;
   background-image: url("../../assets/images/Neonretro-grid-image.png");
+  background-position: 50%;
+  background-size: cover;
+  width: 100%;
+  background-color: var(--color-surface-high);
 }
 
 .game-image-wrapper,
@@ -62,16 +66,65 @@ img {
   padding: var(--space-10) var(--space-24) var(--space-10) var(--space-24);
   border-radius: var(--space-4);
   border: none;
+
+  gap: 6px;
+}
+
+.is-hidden {
+  display: none;
+}
+
+.label-wrapper-genre,
+a {
+  color: var(--color-arcade-cyan);
+  text-decoration: underline;
+  font-weight: 500;
+  font-family: var(--font-sans);
+}
+
+.label-wrapper-read-more {
+  color: black;
+  font-family: var(--font-sans);
 }
 
 .read-more-icon {
   content: url(../../assets/images/icon-read-more.svg);
 }
 
+.multiplayer,
+#multiplayer-badge {
+  background-color: var(--color-surface-high);
+  border: 1px solid var(--color-surface-high);
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  flex-direction: row;
+  color: var(--color-on-surface-variant);
+  justify-content: space-around;
+  align-items: center;
+  gap: 6px;
+  padding-right: var(--space-4);
+}
+
+.game-meta-and-links {
+  padding-top: var(--space-10);
+}
+
+.game-category {
+  display: inline-flex;
+  flex-direction: row;
+  color: var(--color-on-surface-variant);
+  justify-content: space-around;
+  align-items: center;
+  gap: 6px;
+  height: var(--tap-area);
+  padding-left: var(--space-20);
+}
+
 .back-button {
   background-color: transparent;
   border: none;
   color: var(--color-on-surface);
+  height: var(--tap-area);
   font-family: var(--font-sans);
   font-size: var(--font-size-16);
   font-weight: 500;
@@ -92,4 +145,7 @@ h2 {
   flex-direction: column;
   width: 85%;
   position: relative;
+}
+
+@media (min-width: 768px) {
 }
