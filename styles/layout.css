@@ -6,7 +6,7 @@
 }
 
 .game-selector-background {
-  display: flex;
+  display: grid;
   background-color: var(--color-surface-high);
   background-image: url("../assets/images/neonretro-grid-image.png");
   background-position: 50%;
@@ -21,6 +21,11 @@
   position: absolute;
   z-index: 1;
   inset: 0;
+}
+
+.game-selector,
+.showcase-stage {
+  grid-area: 1/1;
 }
 
 .showcase-intro-layout {
@@ -49,7 +54,7 @@
 }
 
 .game-showcase.mobile-show-detail .game-selector {
-  display: none;
+  visibility: hidden;
 }
 .game-showcase.mobile-show-detail .showcase-stage {
   display: flex;
@@ -66,12 +71,17 @@
 }
 
 @media (min-width: 768px) {
+  .game-selector-background {
+    display: flex;
+  }
+
   .showcase-stage,
   .showcase-intro-layout {
     display: flex;
   }
+
   .game-showcase.mobile-show-detail .game-selector {
-    display: block;
+    visibility: visible;
   }
   .game-showcase.mobile-show-detail .showcase-stage {
     animation: none;

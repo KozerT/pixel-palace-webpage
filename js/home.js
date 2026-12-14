@@ -1,6 +1,6 @@
 let gameList = document.querySelector("#home-side-nav")
 const gameShowCase = document.querySelector(".game-showcase")
-const backButton = document.querySelector("#btn-back-to-many")
+const backButton = document.querySelector("#btn-back-to-menu")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
