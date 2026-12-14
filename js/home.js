@@ -1,11 +1,11 @@
 let gameList = document.querySelector("#home-side-nav")
+const gameShowCase = document.querySelector(".game-showcase")
+const backButton = document.querySelector("#btn-back-to-many")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
 
 let selectedGame = null
-
-
 
 export const selectGame = (gameId) => {
   if (!gameList) return
@@ -24,7 +24,11 @@ export const selectGame = (gameId) => {
   button.classList.add("is-selected")
   button.setAttribute("aria-pressed", "true")
 
-  console.log(selectedGame)
+  //TODO: card showing logic would be here;
+  button.classList.add("is-selected")
+  button.setAttribute("aria-pressed", true)
+
+  gameShowCase.classList.add("mobile-show-detail")
 }
 
 const createGameButton = (game) => {
@@ -42,10 +46,16 @@ const createGameButton = (game) => {
   return button
 }
 
+const showGameList = () => {
+  gameShowCase.classList.remove("mobile-show-detail")
+}
+
 export const renderSidebar = () => {
   allGames.forEach((game) => {
     gameList.append(createGameButton(game))
   })
+
+  backButton.addEventListener("click", showGameList)
 }
 
 renderSidebar()
