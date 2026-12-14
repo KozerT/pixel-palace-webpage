@@ -16,3 +16,5 @@ const filteredGames = allGames(genre)
 filteredGames.forEach((game) => {
   console.log(game.title)
 })
+
+console.log (allGames)
