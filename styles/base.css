@@ -8,6 +8,7 @@
 
 html {
   text-size-adjust: 100%;
+  background-color: var(--color-surface); 
 }
 
 body {
