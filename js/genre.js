@@ -1,5 +1,18 @@
-console.log("genre.js loaded");
+import { allGames } from "./home.js"
 
-// Get the genre buttons
+const page = document.body.id
+let genre = ""
 
-// 
+if (page === "platformers") {
+  genre = "platformer"
+} else if (page === "shooters") {
+  genre = "shooter"
+} else if (page === "puzzle") {
+  genre = "puzzle"
+}
+
+const filteredGames = allGames(genre)
+
+filteredGames.forEach((game) => {
+  console.log(game.title)
+})
