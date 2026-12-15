@@ -6,6 +6,12 @@
   gap: 6px;
 }
 
+.icon-back {
+  content: url(../../assets/images/icon-back-arrow.svg);
+  width: var(--space-14);
+  height: var(--space-14);
+}
+
 .release-year-badge {
   padding: var(--space-4);
   margin: 4px;

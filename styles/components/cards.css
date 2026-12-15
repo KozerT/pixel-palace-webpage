@@ -52,12 +52,6 @@
   padding: var(--space-8);
 }
 
-.icon-back {
-  content: url(../../assets/images/icon-back-arrow.svg);
-  width: var(--space-14);
-  height: var(--space-14);
-}
-
 .game-image-wrapper,
 img {
   border-radius: 6px;
