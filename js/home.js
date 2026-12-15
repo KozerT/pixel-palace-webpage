@@ -5,8 +5,6 @@ export const allGames =
 
 let selectedGame = null
 
-
-
 export const selectGame = (gameId) => {
   if (!gameList) return
 
