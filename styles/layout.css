@@ -43,6 +43,13 @@
   text-align: start;
 }
 
+/* TODO: remove test-only */
+.image-test-only {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
 @media (min-width: 768px) {
   /* For mobile first approach */
   .showcase-intro-layout {
