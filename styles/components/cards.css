@@ -1,6 +1,18 @@
 .game-showcase-section {
   position: relative;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-32px);
+
+  background-color: var(--color-surface-high);
+  background-image: url("../../assets/images/neonretro-grid-image.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.game-selector-background {
+  width: 100%;
 }
 
 .game-showcase {
@@ -8,18 +20,22 @@
   inset: 0;
   z-index: 10;
   display: flex;
+  background-position: 50%;
+  background-color: var(--color-surface-high);
+  background-image: url("../../assets/images/neonretro-grid-image.png");
   justify-content: center;
 
-  background-image: url("../../assets/images/neonretro-grid-image.png");
-  background-position: 50%;
-  background-size: cover;
   width: 100%;
-  background-color: var(--color-surface-high);
 }
 
-.game-image-wrapper,
-img {
-  border-radius: 4px;
+.game-heading-layout {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.game-image-wrapper {
+  width: 100%;
+  max-width: 320px;
 }
 
 .game-description-wrapper {
@@ -42,58 +58,9 @@ img {
   height: var(--space-14);
 }
 
-.game-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.read-more-btn {
-  background-color: var(--color-primary);
-  padding: var(--space-10) var(--space-24) var(--space-10) var(--space-24);
-  border-radius: var(--space-4);
-  border: none;
-
-  gap: 6px;
-}
-
-.is-hidden {
-  display: none;
-}
-
-.label-wrapper-genre,
-a {
-  color: var(--color-arcade-cyan);
-  text-decoration: underline;
-  font-weight: 500;
-  font-family: var(--font-sans);
-}
-
-.label-wrapper-read-more {
-  color: black;
-  font-family: var(--font-sans);
-}
-
-.read-more-icon {
-  content: url(../../assets/images/icon-read-more.svg);
-}
-
-.back-button {
-  background-color: transparent;
-  border: none;
-  color: var(--color-on-surface);
-  height: var(--tap-area);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-16);
-  font-weight: 500;
-  text-decoration: underline;
-}
-
-h2 {
-  text-shadow: var(--shadow-4);
-  color: var(--color-primary);
-  font-family: var(--font-pixel);
-  font-size: var(--font-size-20);
-  padding: var(--space-12);
+.game-image-wrapper,
+img {
+  border-radius: 6px;
 }
 
 .game-card {
@@ -102,4 +69,39 @@ h2 {
   flex-direction: column;
   width: 85%;
   position: relative;
+}
+
+@media (min-width: 768px) {
+  .game-showcase {
+    flex: 1;
+    width: auto;
+    position: relative;
+    inset: auto;
+    background: transparent;
+    background-position: 102%;
+    z-index: auto;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .game-showcase-section {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .game-page-layout {
+    width: 100%;
+  }
+
+  .game-selector-background {
+    flex: 0 0 33%;
+    background: transparent;
+  }
+
+  .showcase-intro-layout,
+  .back-button {
+    display: none;
+  }
 }
