@@ -43,9 +43,6 @@
   font-size: var(--font-size-16);
   color: var(--color-on-surface-variant);
   line-height: var(--space-20);
-
-  max-width: 320px;
-  max-height: 100px;
 }
 
 .detail-navigation {
@@ -54,7 +51,7 @@
 
 .game-image-wrapper,
 img {
-  border-radius: 6px;
+  border-radius: var(--space-6);
 }
 
 .game-card {
