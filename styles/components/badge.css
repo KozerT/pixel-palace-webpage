@@ -28,7 +28,7 @@
 }
 
 .multiplayer,
-#multiplayer-badge {
+.multiplayer-badge {
   background-color: var(--color-surface-high);
   border: 1px solid var(--color-surface-high);
   border-radius: var(--radius-full);
