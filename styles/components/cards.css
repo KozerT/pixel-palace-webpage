@@ -5,7 +5,7 @@
   gap: var(--space-32px);
 
   background-color: var(--color-surface-high);
-  background-image: url("../../assets/images/neonretro-grid-image.png");
+  background-image: url("../../assets/images/neonretro-grid.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -22,9 +22,8 @@
   display: flex;
   background-position: 50%;
   background-color: var(--color-surface-high);
-  background-image: url("../../assets/images/neonretro-grid-image.png");
+  background-image: url("../../assets/images/neonretro-grid.png");
   justify-content: center;
-
   width: 100%;
 }
 
