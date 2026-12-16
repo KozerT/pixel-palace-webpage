@@ -1,4 +1,4 @@
-import { allGames } from "./home.js"
+import { allGames, createGameButton, gameList } from "./home.js"
 
 const page = document.body.id
 let genre = ""
@@ -13,8 +13,11 @@ if (page === "platformers") {
 
 const filteredGames = allGames.filter((game) => game.genre === genre)
 
+
+
 filteredGames.forEach((game) => {
-  console.log(game.title)
+  gameList.append(createGameButton(game))
 })
 
-console.log (allGames)
+
+
