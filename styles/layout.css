@@ -5,12 +5,18 @@
   margin-inline: auto;
 }
 
-.game-selector-background {
-  display: flex;
+.game-showcase-section {
+  position: relative;
+  display: grid;
   background-color: var(--color-surface-high);
   background-image: url("../assets/images/neonretro-grid.png");
-  background-position: 50%;
+  background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.game-selector-background {
+  display: flex;
   position: relative;
   width: 100%;
   padding: var(--space-40) var(--space-32);

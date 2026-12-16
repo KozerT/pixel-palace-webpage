@@ -1,0 +1,63 @@
+.back-button {
+  background-color: transparent;
+  border: none;
+  color: var(--color-on-surface);
+  height: var(--tap-area);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-16);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.icon-back {
+  content: url(../../assets/images/icon-back-arrow.svg);
+  width: var(--space-14);
+  height: var(--space-14);
+}
+
+.game-category {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--tap-area);
+  padding-left: var(--space-20);
+
+  .genres-icon {
+    content: url(../../assets/images/icon-genres.svg);
+  }
+}
+
+.short-genre-link {
+  color: var(--color-arcade-cyan);
+  text-decoration: underline;
+  font-weight: 500;
+  font-family: var(--font-sans);
+
+  &:hover {
+    opacity: 80%;
+  }
+}
+
+.label-wrapper-read-more {
+  color: black;
+  font-family: var(--font-sans);
+}
+
+.read-more-icon {
+  content: url(../../assets/images/icon-read-more.svg);
+}
+
+.read-more-btn {
+  background-color: var(--color-primary);
+  padding: var(--space-10) var(--space-24) var(--space-10) var(--space-24);
+  border-radius: var(--space-6);
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease;
+  gap: 6px;
+
+  &:hover {
+    border-color: #75661dc1;
+  }
+}
