@@ -1,3 +1,5 @@
+const gameShowCase = document.querySelector(".game-showcase")
+const backButton = document.querySelector("#btn-back-to-menu")
 export const gameList = document.querySelector("#home-side-nav")
 
 export const allGames =
@@ -23,6 +25,9 @@ export const selectGame = (gameId) => {
   button.setAttribute("aria-pressed", "true")
 
   console.log(selectedGame)
+
+  // mobile: slide the game card in (genre pages have no card yet, hence ?.)
+  gameShowCase?.classList.add("mobile-show-detail")
 }
 
 export const createGameButton = (game) => {
@@ -38,6 +43,11 @@ export const createGameButton = (game) => {
   button.addEventListener("click", () => selectGame(game.id))
 
   return button
+}
+
+// mobile: back button slides the card away and shows the game list again
+const showGameList = () => {
+  gameShowCase?.classList.remove("mobile-show-detail")
 }
 
 //TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
@@ -61,7 +71,10 @@ export const renderSidebar = () => {
   allGames.forEach((game) => {
     gameList.append(createGameButton(game))
   })
+
+  backButton?.addEventListener("click", showGameList)
 }
+
 if (document.body.id === "home") {
   renderSidebar()
   renderImageTest()
