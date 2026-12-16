@@ -5,8 +5,6 @@ export const allGames =
 
 let selectedGame = null
 
-
-
 export const selectGame = (gameId) => {
   if (!gameList) return
 
@@ -42,12 +40,29 @@ export const createGameButton = (game) => {
   return button
 }
 
+//TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
+const imageTest = document.querySelector("#image-test-only")
+const replaceImageUrlRoot = (game) => `./assets/${game.image}`
+
+const renderImageTest = () => {
+  allGames.forEach((game) => {
+    const img = document.createElement("img")
+    img.src = replaceImageUrlRoot(game)
+    img.alt = game.title
+    img.style.height = "100%"
+    img.style.width = "auto"
+    img.classList.add("image-test-only")
+
+    imageTest.append(img)
+  })
+}
+
 export const renderSidebar = () => {
   allGames.forEach((game) => {
     gameList.append(createGameButton(game))
   })
 }
- if (document.body.id === "home") {
+if (document.body.id === "home") {
   renderSidebar()
+  renderImageTest()
 }
-
