@@ -15,13 +15,6 @@
   width: 100%;
   padding: var(--space-40) var(--space-32);
 }
-/* 
-.background-overlay {
-  background-color: var(--color-surface-35);
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-} */
 
 .showcase-intro-layout {
   display: flex;
