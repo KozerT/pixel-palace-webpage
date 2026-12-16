@@ -17,13 +17,6 @@
   flex-direction: column; 
 }
 
-.background-overlay {
-  background-color: var(--color-surface-35);
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-}
-
 .showcase-intro-layout {
   display: flex;
   padding: var(--space-16);
