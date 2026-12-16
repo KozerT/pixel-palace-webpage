@@ -6,32 +6,25 @@
 }
 
 .game-selector-background {
-  display: grid;
+  display: flex;
   background-color: var(--color-surface-high);
-  background-image: url("../assets/images/neonretro-grid-image.png");
+  background-image: url("../assets/images/neonretro-grid.png");
   background-position: 50%;
   background-size: cover;
   position: relative;
   width: 100%;
   padding: var(--space-40) var(--space-32);
-}
-
-.background-overlay {
-  background-color: var(--color-surface-35);
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-}
-
-.game-selector,
-.showcase-stage {
-  grid-area: 1/1;
+  flex-direction: column;
 }
 
 .showcase-intro-layout {
-  display: none;
-  flex: 1;
+  display: flex;
+  padding: var(--space-16);
   align-items: center;
+  flex: 2;
+  position: relative;
+  z-index: 2;
+  display: none;
 }
 
 .showcase-greeting {
@@ -44,50 +37,17 @@
   text-align: start;
 }
 
-.showcase-stage {
-  display: none;
-  flex-direction: column;
-  flex: 2;
-  position: relative;
-  z-index: 2;
-  padding: var(--space-16);
-}
-
-.game-showcase.mobile-show-detail .game-selector {
-  visibility: hidden;
-}
-.game-showcase.mobile-show-detail .showcase-stage {
-  display: flex;
-  animation: slide-in-from-left var(--dur-slide) ease-out;
-}
-
-@keyframes slide-in-from-left {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
+/* TODO: remove test-only */
+.image-test-only {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 @media (min-width: 768px) {
-  .game-selector-background {
-    display: flex;
-  }
-
-  .showcase-stage,
+  /* For mobile first approach */
   .showcase-intro-layout {
     display: flex;
-  }
-
-  .game-showcase.mobile-show-detail .game-selector {
-    visibility: visible;
-  }
-  .game-showcase.mobile-show-detail .showcase-stage {
-    animation: none;
-  }
-
-  .detail-navigation {
-    display: none;
+    width: auto;
   }
 }
