@@ -62,10 +62,6 @@ export const renderSidebar = () => {
     gameList.append(createGameButton(game))
   })
 }
- if (document.body.id === "home") {
-  renderSidebar()
-}
-
 if (document.body.id === "home") {
   renderSidebar()
   renderImageTest()
