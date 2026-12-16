@@ -1,4 +1,4 @@
-import { allGames } from "./home.js"
+import { allGames, createGameButton, gameList } from "./home.js"
 
 const page = document.body.id
 let genre = ""
@@ -13,7 +13,7 @@ if (page === "platformers") {
 const filteredGames = allGames.filter((game) => game.genre === genre)
 
 filteredGames.forEach((game) => {
-  console.log(game.title)
+  gameList.append(createGameButton(game))
 })
 
 //TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works

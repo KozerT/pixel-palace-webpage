@@ -1,4 +1,4 @@
-let gameList = document.querySelector("#home-side-nav")
+export const gameList = document.querySelector("#home-side-nav")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
@@ -25,7 +25,7 @@ export const selectGame = (gameId) => {
   console.log(selectedGame)
 }
 
-const createGameButton = (game) => {
+export const createGameButton = (game) => {
   const button = document.createElement("button")
   button.className = "side-button"
   button.id = `game-${game.id}`
@@ -61,6 +61,9 @@ export const renderSidebar = () => {
   allGames.forEach((game) => {
     gameList.append(createGameButton(game))
   })
+}
+ if (document.body.id === "home") {
+  renderSidebar()
 }
 
 if (document.body.id === "home") {
