@@ -11,9 +11,6 @@
   --color-surface-container: #221d2d;
   --color-arcade-purple: #7b52ff;
   --color-arcade-cyan: #22d3ee;
-  
- 
-  
 
   /* Relative colors for opacity: */
   --color-surface-35: rgb(from var(--color-surface) r g b / 35%); /* overlay */

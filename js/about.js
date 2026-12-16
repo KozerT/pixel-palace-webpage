@@ -5,8 +5,10 @@ const MEMBERS = [
     id: "melina",
     name: "Melina",
     github: "https://github.com/Melina4444",
-    description: "temp text",
-    image: "images/melina-pixel-character.png",
+    description:
+      "My future goal is to be able to mix my passions of frontend and 3D-Art. I want to learn how to make visually stunning websites with the help of 3D components.",
+    favoritegame: "Donkey Kong",
+    image: "images/pixel-game-character-melina.png",
   },
 
   {
@@ -14,7 +16,7 @@ const MEMBERS = [
     name: "Tetiana",
     github: "https://github.com/Melina4444",
     description: "temp text",
-    image: "images/melina-pixel-character.png",
+    image: "images/pixel-game-character-tetiana.png",
   },
 
   {
@@ -22,7 +24,7 @@ const MEMBERS = [
     name: "Dario",
     github: "https://github.com/Melina4444",
     description: "temp text",
-    image: "images/melina-pixel-character.png",
+    image: "images/pixel-game-character-dario.png",
   },
 
   {
@@ -30,6 +32,6 @@ const MEMBERS = [
     name: "Gabriel",
     github: "https://github.com/Melina4444",
     description: "temp text",
-    image: "images/melina-pixel-character.png",
+    image: "images/pixel-game-character-gabriel.png",
   },
 ];
