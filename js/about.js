@@ -1,4 +1,4 @@
-import { allGames, createNavButton, itemsList } from "./home.js";
+import { createNavButton, itemsList } from "./home.js"
 
 const MEMBERS = [
   {
@@ -39,105 +39,105 @@ const MEMBERS = [
     favoritegame: "Sonic the Hedgehog",
     image: "../assets/images/pixel-game-character-gabriel.png",
   },
-];
+]
 
-const memberImage = document.querySelector("#card-img");
-const memberName = document.querySelector("#short-title");
-const memberDesc = document.querySelector("#short-desc");
-const memberFavoriteGame = document.querySelector("#multiplayer-status");
-const gitBtn = document.querySelector("#read-more-btn");
-const releaseYearBadge = document.querySelector(".release-year-badge");
-const memberImageWrapper = document.querySelector(".game-image-wrapper");
-const backButton = document.querySelector(".back-button");
+const memberImage = document.querySelector("#card-img")
+const memberName = document.querySelector("#short-title")
+const memberDesc = document.querySelector("#short-desc")
+const memberFavoriteGame = document.querySelector("#multiplayer-status")
+const gitBtn = document.querySelector("#read-more-btn")
+const releaseYearBadge = document.querySelector(".release-year-badge")
+const memberImageWrapper = document.querySelector(".game-image-wrapper")
+const backButton = document.querySelector(".back-button")
 
-const showcaseSection = document.querySelector(".game-showcase");
-const mainAreaSection = document.querySelector(".game-showcase-section");
+const showcaseSection = document.querySelector(".game-showcase")
+const mainAreaSection = document.querySelector(".game-showcase-section")
 
 if (memberImageWrapper) {
-  memberImageWrapper.style.width = "600px";
-  memberImageWrapper.style.height = "256px";
-  memberImageWrapper.style.display = "flex";
-  memberImageWrapper.style.justifyContent = "center";
-  memberImageWrapper.style.alignItems = "center";
+  memberImageWrapper.style.width = "600px"
+  memberImageWrapper.style.height = "256px"
+  memberImageWrapper.style.display = "flex"
+  memberImageWrapper.style.justifyContent = "center"
+  memberImageWrapper.style.alignItems = "center"
 }
 
 if (memberImage) {
-  memberImage.style.width = "256px";
-  memberImage.style.height = "100%";
-  memberImage.style.objectPosition = "center";
-  memberImageWrapper.style.objectFit = "contain";
+  memberImage.style.width = "256px"
+  memberImage.style.height = "100%"
+  memberImage.style.objectPosition = "center"
+  memberImageWrapper.style.objectFit = "contain"
 }
 
 if (mainAreaSection) {
-  mainAreaSection.style.height = "450px";
+  mainAreaSection.style.height = "450px"
 }
 
 if (releaseYearBadge) {
-  releaseYearBadge.style.display = "none";
+  releaseYearBadge.style.display = "none"
 }
 
-let gitUrl = "";
+let gitUrl = ""
 
 gitBtn?.addEventListener("click", () => {
   if (gitUrl) {
-    window.open(gitUrl);
+    window.open(gitUrl)
   }
-});
+})
 
 const allMembers =
-  typeof MEMBERS !== "undefined" && Array.isArray(MEMBERS) ? MEMBERS : [];
+  typeof MEMBERS !== "undefined" && Array.isArray(MEMBERS) ? MEMBERS : []
 
 const selectMember = (memberId) => {
-  if (!itemsList) return;
+  if (!itemsList) return
 
-  const member = MEMBERS.find((item) => item.id === memberId);
-  const button = document.getElementById(`game-${memberId}`);
-  if (!member || !button) return;
+  const member = MEMBERS.find((item) => item.id === memberId)
+  const button = document.getElementById(`game-${memberId}`)
+  if (!member || !button) return
 
-  const previous = itemsList.querySelector(".is-selected");
-  previous?.classList.remove("is-selected");
-  previous?.setAttribute("aria-pressed", "false");
+  const previous = itemsList.querySelector(".is-selected")
+  previous?.classList.remove("is-selected")
+  previous?.setAttribute("aria-pressed", "false")
 
-  button.classList.add("is-selected");
-  button.setAttribute("aria-pressed", "true");
+  button.classList.add("is-selected")
+  button.setAttribute("aria-pressed", "true")
 
   if (memberImage) {
-    memberImage.src = member.image;
+    memberImage.src = member.image
   }
   if (memberName) {
-    memberName.textContent = member.name;
+    memberName.textContent = member.name
   }
 
   if (memberDesc) {
-    memberDesc.textContent = member.description;
+    memberDesc.textContent = member.description
   }
   if (memberFavoriteGame) {
-    memberFavoriteGame.textContent = member.favoritegame;
+    memberFavoriteGame.textContent = member.favoritegame
   }
-  gitUrl = member.github;
+  gitUrl = member.github
 
-  showcaseSection?.classList.add("mobile-show-detail");
-};
+  showcaseSection?.classList.add("mobile-show-detail")
+}
 
 const showMemberList = () => {
-  showcaseSection?.classList.remove("mobile-show-detail");
-};
+  showcaseSection?.classList.remove("mobile-show-detail")
+}
 
 const renderSidebar = () => {
-  if (!itemsList) return;
+  if (!itemsList) return
   allMembers.forEach((member) => {
-    const button = createNavButton({ ...member, title: member.name });
-    button.addEventListener("click", () => selectMember(member.id));
-    itemsList.append(button);
-  });
+    const button = createNavButton({ ...member, title: member.name })
+    button.addEventListener("click", () => selectMember(member.id))
+    itemsList.append(button)
+  })
 
-  backButton?.addEventListener("click", showMemberList);
-};
+  backButton?.addEventListener("click", showMemberList)
+}
 
-renderSidebar();
+renderSidebar()
 
-const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+const isDesktop = window.matchMedia("(min-width: 768px)").matches
 
 if (isDesktop && MEMBERS.length > 0) {
-  selectMember(MEMBERS[0].id);
+  selectMember(MEMBERS[0].id)
 }
