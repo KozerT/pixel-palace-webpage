@@ -1,4 +1,4 @@
-import { createNavButton, itemsList } from "./home.js";
+import { allGames, createNavButton, itemsList } from "./home.js";
 
 const MEMBERS = [
   {
@@ -23,8 +23,10 @@ const MEMBERS = [
   {
     id: "dario",
     name: "Dario",
-    github: "https://github.com/Melina4444",
-    description: "temp text",
+    github: "https://github.com/DarioA2001",
+    description:
+      "Future Goals - Become a future developer in a Game company. I get most of my inspiration from different visual novels or other form of internet media.",
+    favoritegame: "Sonic the Hedgehog",
     image: "../assets/images/pixel-game-character-dario.png",
   },
 
@@ -44,6 +46,7 @@ const memberFavoriteGame = document.querySelector("#multiplayer-status");
 const gitBtn = document.querySelector("#read-more-btn");
 const releaseYearBadge = document.querySelector(".release-year-badge");
 const memberImageWrapper = document.querySelector(".game-image-wrapper");
+const backButton = document.querySelector(".back-button");
 
 const showcaseSection = document.querySelector(".game-showcase");
 const mainAreaSection = document.querySelector(".game-showcase-section");
@@ -79,11 +82,12 @@ gitBtn?.addEventListener("click", () => {
   }
 });
 
+const allMembers =
+  typeof MEMBERS !== "undefined" && Array.isArray(MEMBERS) ? MEMBERS : [];
+
 const selectMember = (memberId) => {
   if (!itemsList) return;
 
-  const allMembers =
-    typeof MEMBERS !== "undefined" && Array.isArray(MEMBERS) ? MEMBERS : [];
   const member = MEMBERS.find((item) => item.id === memberId);
   const button = document.getElementById(`game-${memberId}`);
   if (!member || !button) return;
@@ -113,20 +117,25 @@ const selectMember = (memberId) => {
   showcaseSection?.classList.add("mobile-show-detail");
 };
 
+const showMemberList = () => {
+  showcaseSection?.classList.remove("mobile-show-detail");
+};
+
 const renderSidebar = () => {
   if (!itemsList) return;
-  MEMBERS.forEach((member) => {
+  allMembers.forEach((member) => {
     const button = createNavButton({ ...member, title: member.name });
     button.addEventListener("click", () => selectMember(member.id));
     itemsList.append(button);
   });
+
+  backButton?.addEventListener("click", showMemberList);
 };
+
 renderSidebar();
 
-if (MEMBERS.length > 0) {
+const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+if (isDesktop && MEMBERS.length > 0) {
   selectMember(MEMBERS[0].id);
 }
-
-//populate sidebar with members
-// on click, show info of each member
-// on back click, return to previous screen
