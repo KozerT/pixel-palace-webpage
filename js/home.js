@@ -67,6 +67,17 @@ const fillGameDetails = (game) => {
   fillHighScores(game.highscores)
 }
 
+// mobile: back button slides the card away and shows the game list again
+const showGameList = () => {
+  gameShowCase?.classList.remove("mobile-show-detail")
+
+  const previous = itemsList.querySelector(".is-selected")
+  previous?.classList.remove("is-selected")
+  previous?.setAttribute("aria-pressed", "false")
+
+  selectedGame = null
+}
+
 export const selectItem = (itemId) => {
   if (!itemsList) return
 
@@ -74,11 +85,15 @@ export const selectItem = (itemId) => {
   const button = document.getElementById(`game-${itemId}`)
   if (!game || !button) return
 
-  selectedGame = game
+  // opens and closes
+  if (game === selectedGame) {
+    showGameList()
+    return
+  }
 
-  const previous = itemsList.querySelector(".is-selected")
-  previous?.classList.remove("is-selected")
-  previous?.setAttribute("aria-pressed", "false")
+  // when click on different game;
+  showGameList()
+  selectedGame = game
 
   button.classList.add("is-selected")
   button.setAttribute("aria-pressed", "true")
@@ -86,7 +101,7 @@ export const selectItem = (itemId) => {
   fillNavCard(selectedGame)
   fillGameDetails(selectedGame)
 
-  // mobile: slide the game card in (genre pages have no card yet, hence ?.)
+  // mobile: slide the game card
   gameShowCase?.classList.add("mobile-show-detail")
 }
 
@@ -104,13 +119,6 @@ export const createNavButton = (item) => {
 
   return button
 }
-
-// mobile: back button slides the card away and shows the game list again
-const showGameList = () => {
-  gameShowCase?.classList.remove("mobile-show-detail")
-}
-
-const replaceImageUrlRoot = (game) => `./assets/${game.image}`
 
 export const renderSidebar = () => {
   allGames.forEach((game) => {

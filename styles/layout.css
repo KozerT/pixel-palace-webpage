@@ -24,12 +24,6 @@
 }
 
 .showcase-intro-layout {
-  display: flex;
-  padding: var(--space-16);
-  align-items: center;
-  flex: 2;
-  position: relative;
-  z-index: 2;
   display: none;
 }
 
@@ -54,6 +48,10 @@
   /* For mobile first approach */
   .showcase-intro-layout {
     display: flex;
-    width: auto;
+    justify-content: flex-start;
+    align-items: center;
+    flex: 2;
+    position: relative;
+    z-index: 2;
   }
 }

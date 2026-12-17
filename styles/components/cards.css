@@ -10,7 +10,6 @@
 .game-showcase {
   display: none;
   justify-content: center;
-  visibility: hidden;
   padding-block: var(--space-24);
 }
 
@@ -64,12 +63,12 @@ img {
 
 @media (min-width: 768px) {
   .game-showcase {
-    display: flex;
+    /* display: flex; */
     flex: 1;
     justify-content: center;
     align-items: flex-start;
     padding-block: var(--space-40);
-    visibility: visible;
+    /* visibility: visible; */
   }
 
   .game-showcase.mobile-show-detail {
@@ -94,8 +93,11 @@ img {
     flex: 0 0 33%;
   }
 
-  .showcase-intro-layout,
   .back-button {
+    display: none;
+  }
+
+  .game-showcase-section:has(.mobile-show-detail) .showcase-intro-layout {
     display: none;
   }
 }

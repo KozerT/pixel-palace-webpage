@@ -16,7 +16,7 @@
     border: 1px solid var(--color-arcade-purple);
   }
 
-  &:focus,
+  &:focus-visible,
   &.is-selected {
     border: 1px solid var(--color-primary);
     color: var(--color-primary);
