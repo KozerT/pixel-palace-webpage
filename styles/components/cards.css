@@ -1,31 +1,33 @@
-.game-showcase-section {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-32px);
-
-  background-color: var(--color-surface-high);
-  background-image: url("../../assets/images/neonretro-grid-image.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
 .game-selector-background {
   width: 100%;
 }
 
+.game-selector-background,
 .game-showcase {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  background-position: 50%;
-  background-color: var(--color-surface-high);
-  background-image: url("../../assets/images/neonretro-grid-image.png");
-  justify-content: center;
+  grid-area: 1/1;
+}
 
-  width: 100%;
+.game-showcase {
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+}
+
+.game-showcase.mobile-show-detail {
+  visibility: visible;
+  animation: slide-in-from-left var(--dur-slide) ease-out;
+}
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.game-showcase-section:has(.mobile-show-detail) .game-selector-background {
+  visibility: hidden;
 }
 
 .game-heading-layout {
@@ -47,10 +49,6 @@
   line-height: var(--space-20);
 }
 
-.detail-navigation {
-  padding: var(--space-8);
-}
-
 .game-image-wrapper,
 img {
   border-radius: var(--space-6);
@@ -66,17 +64,20 @@ img {
 
 @media (min-width: 768px) {
   .game-showcase {
+    display: flex;
     flex: 1;
-    width: auto;
-    position: relative;
-    inset: auto;
-    background: transparent;
-    background-position: 102%;
-    z-index: auto;
     justify-content: center;
     align-items: center;
+    visibility: visible;
   }
 
+  .game-showcase.mobile-show-detail {
+    animation: none;
+  }
+
+  .game-showcase-section:has(.mobile-show-detail) .game-selector-background {
+    visibility: visible;
+  }
   .game-showcase-section {
     display: flex;
     flex-direction: row;
@@ -90,7 +91,6 @@ img {
 
   .game-selector-background {
     flex: 0 0 33%;
-    background: transparent;
   }
 
   .showcase-intro-layout,

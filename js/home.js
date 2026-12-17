@@ -1,11 +1,11 @@
+const gameShowCase = document.querySelector(".game-showcase")
+const backButton = document.querySelector("#btn-back-to-menu")
 export const gameList = document.querySelector("#home-side-nav")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
 
 let selectedGame = null
-
-
 
 export const selectGame = (gameId) => {
   if (!gameList) return
@@ -25,6 +25,9 @@ export const selectGame = (gameId) => {
   button.setAttribute("aria-pressed", "true")
 
   console.log(selectedGame)
+
+  // mobile: slide the game card in (genre pages have no card yet, hence ?.)
+  gameShowCase?.classList.add("mobile-show-detail")
 }
 
 export const createGameButton = (game) => {
@@ -42,12 +45,37 @@ export const createGameButton = (game) => {
   return button
 }
 
+// mobile: back button slides the card away and shows the game list again
+const showGameList = () => {
+  gameShowCase?.classList.remove("mobile-show-detail")
+}
+
+//TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
+const imageTest = document.querySelector("#image-test-only")
+const replaceImageUrlRoot = (game) => `./assets/${game.image}`
+
+const renderImageTest = () => {
+  allGames.forEach((game) => {
+    const img = document.createElement("img")
+    img.src = replaceImageUrlRoot(game)
+    img.alt = game.title
+    img.style.height = "100%"
+    img.style.width = "auto"
+    img.classList.add("image-test-only")
+
+    imageTest.append(img)
+  })
+}
+
 export const renderSidebar = () => {
   allGames.forEach((game) => {
     gameList.append(createGameButton(game))
   })
-}
- if (document.body.id === "home") {
-  renderSidebar()
+
+  backButton?.addEventListener("click", showGameList)
 }
 
+if (document.body.id === "home") {
+  renderSidebar()
+  renderImageTest()
+}

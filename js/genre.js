@@ -1,4 +1,4 @@
-import { allGames, createGameButton, gameList, selectGame } from "./home.js"
+import { allGames, createGameButton } from "./home.js"
 
 const page = document.body.id
 let genre = ""
@@ -10,27 +10,30 @@ if (page === "platformers") {
 } else if (page === "puzzle") {
   genre = "puzzle"
 }
-
 const filteredGames = allGames.filter((game) => game.genre === genre)
 
-
 filteredGames.forEach((game) => {
-  const button = createGameButton(game)
-  button.addEventListener("click", () => renderPlatforms(game))
-  gameList.append(button)
+  gameList.append(createGameButton(game))
 })
 
+//TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
+const imageTest = document.querySelector("#image-test-only")
 
+const replaceImageUrlGenre = (game) => `../assets/${game.image}`
 
 const platformsList = document.getElementById("platforms-list")
 
-const renderPlatforms = (game) => {
-  if (!platformsList || !game) return
-  platformsList.textContent = ""
+const renderImageTest = () => {
+  filteredGames.forEach((game) => {
+    const img = document.createElement("img")
+    img.src = replaceImageUrlGenre(game)
+    img.alt = game.title
+    img.style.height = "100%"
+    img.style.width = "auto"
+    img.classList.add("image-test-only")
 
-  game.platforms.forEach((platform) => {
-    const item = document.createElement("li")
-    item.textContent = platform
-    platformsList.append(item)
+    imageTest.append(img)
   })
 }
+
+renderImageTest()
