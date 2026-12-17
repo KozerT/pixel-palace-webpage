@@ -1,4 +1,4 @@
-console.log("about.js loaded");
+import { selectItem, createNavButton, itemsList } from "./home.js";
 
 const MEMBERS = [
   {
@@ -8,7 +8,7 @@ const MEMBERS = [
     description:
       "My future goal is to be able to mix my passions of frontend and 3D-Art. I want to learn how to make visually stunning websites with the help of 3D components.",
     favoritegame: "Donkey Kong",
-    image: "images/pixel-game-character-melina.png",
+    image: "../assets/images/pixel-game-character-melina.png",
   },
 
   {
@@ -36,41 +36,83 @@ const MEMBERS = [
   },
 ];
 
-const navContainer = document.querySelector("#home-side-nav");
 const memberImage = document.querySelector("#card-img");
 const memberName = document.querySelector("#short-title");
 const memberDesc = document.querySelector("#short-desc");
 const memberFavoriteGame = document.querySelector("#multiplayer-status");
+const gitBtn = document.querySelector("#read-more-btn");
+const releaseYearBadge = document.querySelector(".release-year-badge");
 
 const showcaseSection = document.querySelector(".game-showcase");
-
+/* 
 if (showcaseSection) {
   showcaseSection.style.display = "none";
 }
-console.log(MEMBERS);
+ */
 
-const createMemberButton = (member) => {
-  const button = document.createElement("button");
-  button.className = "side-button";
-  button.id = `member-${member.id}`;
+if (releaseYearBadge) {
+  releaseYearBadge.style.display = "none";
+}
 
-  const buttonParagraph = document.createElement("p");
-  buttonParagraph.className = "side-btn-text";
-  buttonParagraph.textContent = member.name;
+let gitUrl = "";
 
-  button.append(buttonParagraph);
-  return button;
+gitBtn?.addEventListener("click", () => {
+  if (gitUrl) {
+    window.open(gitUrl);
+  }
+});
+
+const selectMember = (memberId) => {
+  if (!itemsList) return;
+
+  const allMembers =
+    typeof MEMBERS !== "undefined" && Array.isArray(MEMBERS) ? MEMBERS : [];
+  const member = MEMBERS.find((item) => item.id === memberId);
+  const button = document.getElementById(`game-${memberId}`);
+  if (!member || !button) return;
+
+  const previous = itemsList.querySelector(".is-selected");
+  previous?.classList.remove("is-selected");
+  previous?.setAttribute("aria-pressed", "false");
+
+  button.classList.add("is-selected");
+  button.setAttribute("aria-pressed", "true");
+
+  if (memberImage) {
+    memberImage.src = member.image;
+  }
+  if (memberName) {
+    memberName.textContent = member.name;
+  }
+
+  if (memberDesc) {
+    memberDesc.textContent = member.description;
+  }
+  if (memberFavoriteGame) {
+    memberFavoriteGame.textContent = member.favoritegame;
+  }
+  gitUrl = member.github;
+
+  showcaseSection?.classList.add("mobile-show-detail");
 };
 
 const renderSidebar = () => {
+  if (!itemsList) return;
   MEMBERS.forEach((member) => {
-    const btn = createMemberButton(member);
-    navContainer.append(btn);
+    const button = createNavButton({ ...member, title: member.name });
+    button.addEventListener("click", () => selectMember(member.id));
+    itemsList.append(button);
   });
 };
+
+/* 
+renderSidebar(MEMBERS);
+console.log(allMembers); */
 renderSidebar();
 
-buttons.addEventListener("click", () => selectMember(member.id));
+if (MEMBERS.length > 0) {
+  selectMember(MEMBERS[0].id);
+}
 
 //populate sidebar with members
 // on click, show info of each member
