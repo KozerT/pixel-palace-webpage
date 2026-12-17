@@ -33,8 +33,10 @@ const MEMBERS = [
   {
     id: "gabriel",
     name: "Gabriel",
-    github: "https://github.com/Melina4444",
-    description: "temp text",
+    github: "https://github.com/Gabs-op",
+    description:
+      "Future Goals - Game Developer. As a developer, I'm someone who really likes to play around with UI elements and take inspiration from different kinds of media.",
+    favoritegame: "Sonic the Hedgehog",
     image: "../assets/images/pixel-game-character-gabriel.png",
   },
 ];
