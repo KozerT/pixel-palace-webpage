@@ -16,6 +16,10 @@ filteredGames.forEach((game) => {
   itemsList.append(createNavButton(game))
 })
 
+const filteredScores = allGames.filter((game) => game.highscores === highscores)
+
+
+
 //TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
 const imageTest = document.querySelector("#image-test-only")
 
