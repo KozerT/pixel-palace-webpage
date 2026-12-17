@@ -44,14 +44,17 @@ const fillHighScores = (highscores) => {
 
 // this is generic function, we can use it for all game cards and for the about-us page;
 const fillNavCard = (item) => {
-  gameCardImage.src = `${ROOT}assets/${item.image}`
-  gameCardImage.alt = item.title
+  if (gameCardImage) {
+    gameCardImage.src = `${ROOT}assets/${item.image}`
+    gameCardImage.alt = item.title
+  }
 
-  shortTitle.textContent = item.title
-  shortDescription.textContent = item.description
+  if (shortTitle) shortTitle.textContent = item.title
+  if (shortDescription) shortDescription.textContent = item.description
 }
 
 const createGenreLink = (genre) => {
+  if (!shortGenreLink || !shortGenreText) return
   Object.values(PAGES).forEach((page) => {
     if (page.url.includes(genre)) {
       shortGenreLink.href = page.url
@@ -60,18 +63,16 @@ const createGenreLink = (genre) => {
   })
 }
 
-// only for games pages
 const fillGameDetails = (game) => {
-  releaseYearText.textContent = game.year
-  multiplayerStatus.textContent = `Multiplayer: ${game.isMultiplayer ? "Yes" : "No"}`
+  if (releaseYearText) releaseYearText.textContent = game.year
 
-  if (game.genre) {
-    createGenreLink(game.genre)
+  if (multiplayerStatus) {
+    multiplayerStatus.textContent = `Multiplayer: ${game.isMultiplayer ? "Yes" : "No"}`
   }
 
-  if (game.highscores) {
-    fillHighScores(game.highscores)
-  }
+  if (game.genre) createGenreLink(game.genre)
+  // for genre page only
+  if (Array.isArray(game.highscores)) fillHighScores(game.highscores)
 }
 
 // mobile: back button slides the card away and shows the game list again
