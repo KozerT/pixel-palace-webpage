@@ -1,4 +1,4 @@
-import { selectItem, createNavButton, itemsList } from "./home.js";
+import { createNavButton, itemsList } from "./home.js";
 
 const MEMBERS = [
   {
@@ -6,7 +6,7 @@ const MEMBERS = [
     name: "Melina",
     github: "https://github.com/Melina4444",
     description:
-      "My future goal is to be able to mix my passions of frontend and 3D-Art. I want to learn how to make visually stunning websites with the help of 3D components.",
+      "Future goal - Fullstack developer and to be able to mix my passions of frontend and 3D-Art. I want to learn how to make visually stunning websites with the help of 3D components.",
     favoritegame: "Donkey Kong",
     image: "../assets/images/pixel-game-character-melina.png",
   },
@@ -14,9 +14,10 @@ const MEMBERS = [
   {
     id: "tetiana",
     name: "Tetiana",
-    github: "https://github.com/Melina4444",
-    description: "temp text",
-    image: "images/pixel-game-character-tetiana.png",
+    github: "https://github.com/KozerT",
+    description: "Future Goal  - FullStack WebGL developer",
+    favoritegame: "Sonic the Hedgehog",
+    image: "../assets/images/pixel-game-character-tetiana.png",
   },
 
   {
@@ -24,7 +25,7 @@ const MEMBERS = [
     name: "Dario",
     github: "https://github.com/Melina4444",
     description: "temp text",
-    image: "images/pixel-game-character-dario.png",
+    image: "../assets/images/pixel-game-character-dario.png",
   },
 
   {
@@ -32,7 +33,7 @@ const MEMBERS = [
     name: "Gabriel",
     github: "https://github.com/Melina4444",
     description: "temp text",
-    image: "images/pixel-game-character-gabriel.png",
+    image: "../assets/images/pixel-game-character-gabriel.png",
   },
 ];
 
@@ -42,13 +43,29 @@ const memberDesc = document.querySelector("#short-desc");
 const memberFavoriteGame = document.querySelector("#multiplayer-status");
 const gitBtn = document.querySelector("#read-more-btn");
 const releaseYearBadge = document.querySelector(".release-year-badge");
+const memberImageWrapper = document.querySelector(".game-image-wrapper");
 
 const showcaseSection = document.querySelector(".game-showcase");
-/* 
-if (showcaseSection) {
-  showcaseSection.style.display = "none";
+const mainAreaSection = document.querySelector(".game-showcase-section");
+
+if (memberImageWrapper) {
+  memberImageWrapper.style.width = "600px";
+  memberImageWrapper.style.height = "256px";
+  memberImageWrapper.style.display = "flex";
+  memberImageWrapper.style.justifyContent = "center";
+  memberImageWrapper.style.alignItems = "center";
 }
- */
+
+if (memberImage) {
+  memberImage.style.width = "256px";
+  memberImage.style.height = "100%";
+  memberImage.style.objectPosition = "center";
+  memberImageWrapper.style.objectFit = "contain";
+}
+
+if (mainAreaSection) {
+  mainAreaSection.style.height = "450px";
+}
 
 if (releaseYearBadge) {
   releaseYearBadge.style.display = "none";
@@ -104,10 +121,6 @@ const renderSidebar = () => {
     itemsList.append(button);
   });
 };
-
-/* 
-renderSidebar(MEMBERS);
-console.log(allMembers); */
 renderSidebar();
 
 if (MEMBERS.length > 0) {
