@@ -42,6 +42,11 @@ const memberName = document.querySelector("#short-title");
 const memberDesc = document.querySelector("#short-desc");
 const memberFavoriteGame = document.querySelector("#multiplayer-status");
 
+const showcaseSection = document.querySelector(".game-showcase");
+
+if (showcaseSection) {
+  showcaseSection.style.display = "none";
+}
 console.log(MEMBERS);
 
 const createMemberButton = (member) => {
