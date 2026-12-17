@@ -2,6 +2,14 @@ import { PAGES, ROOT } from "./navigation.js"
 
 const gameShowCase = document.querySelector(".game-showcase")
 const backButton = document.querySelector("#btn-back-to-menu")
+const gameCardImage = document.querySelector("#card-img")
+const shortTitle = document.querySelector("#short-title")
+const shortDescription = document.querySelector("#short-desc")
+const releaseYearText = document.querySelector(".release-year-badge-text")
+const multiplayerStatus = document.querySelector("#multiplayer-status")
+const shortGenreLink = document.querySelector("#short-genre-link")
+const shortGenreText = document.querySelector("#short-genre-text")
+
 export const itemsList = document.querySelector("#home-side-nav")
 
 export const allGames =
@@ -36,35 +44,34 @@ const fillHighScores = (highscores) => {
 
 // this is generic function, we can use it for all game cards and for the about-us page;
 const fillNavCard = (item) => {
-  const image = document.querySelector("#card-img")
-  image.src = `${ROOT}assets/${item.image}`
-  image.alt = item.title
+  gameCardImage.src = `${ROOT}assets/${item.image}`
+  gameCardImage.alt = item.title
 
-  document.querySelector("#short-title").textContent = item.title
-
-  document.querySelector("#short-desc").textContent = item.description
+  shortTitle.textContent = item.title
+  shortDescription.textContent = item.description
 }
 
 const createGenreLink = (genre) => {
-  const link = document.querySelector("#short-genre-link")
-  const linkText = document.querySelector("#short-genre-text")
-
   Object.values(PAGES).forEach((page) => {
     if (page.url.includes(genre)) {
-      link.href = page.url
-      linkText.textContent = page.name
+      shortGenreLink.href = page.url
+      shortGenreText.textContent = page.name
     }
   })
 }
 
 // only for games pages
 const fillGameDetails = (game) => {
-  document.querySelector(".release-year-badge-text").textContent = game.year
-  document.querySelector("#multiplayer-status").textContent =
-    `Multiplayer: ${game.isMultiplayer ? "Yes" : "No"}`
+  releaseYearText.textContent = game.year
+  multiplayerStatus.textContent = `Multiplayer: ${game.isMultiplayer ? "Yes" : "No"}`
 
-  createGenreLink(game.genre)
-  fillHighScores(game.highscores)
+  if (game.genre) {
+    createGenreLink(game.genre)
+  }
+
+  if (game.highscores) {
+    fillHighScores(game.highscores)
+  }
 }
 
 // mobile: back button slides the card away and shows the game list again
@@ -74,7 +81,6 @@ const showGameList = () => {
   const previous = itemsList.querySelector(".is-selected")
   previous?.classList.remove("is-selected")
   previous?.setAttribute("aria-pressed", "false")
-
   selectedGame = null
 }
 

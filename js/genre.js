@@ -15,5 +15,3 @@ const filteredGames = allGames.filter((game) => game.genre === genre)
 filteredGames.forEach((game) => {
   itemsList.append(createNavButton(game))
 })
-
-renderImageTest()
