@@ -19,6 +19,9 @@ const createScoreRow = ({ player, score }, index) => {
 
 // to populate highscores inside the table
 const fillHighScores = (highscores) => {
+  const scoreBody = document.querySelector(".score-body")
+  if (!scoreBody) return
+
   let rows = ""
   if (highscores.length === 0) {
     rows = `<tr><td class="player">No highscores yet</td></tr>`
@@ -28,7 +31,7 @@ const fillHighScores = (highscores) => {
     rows = rows + createScoreRow(highscore, index)
   })
 
-  document.querySelector(".score-body").innerHTML = rows
+  scoreBody.innerHTML = rows
 }
 
 // this is generic function, we can use it for all game cards and for the about-us page;
