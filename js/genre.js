@@ -1,4 +1,4 @@
-import { allGames, createGameButton, gameList } from "./home.js"
+import { allGames, createGameButton, gameList, selectGame } from "./home.js"
 
 const page = document.body.id
 let genre = ""
@@ -14,10 +14,23 @@ if (page === "platformers") {
 const filteredGames = allGames.filter((game) => game.genre === genre)
 
 
-
 filteredGames.forEach((game) => {
-  gameList.append(createGameButton(game))
+  const button = createGameButton(game)
+  button.addEventListener("click", () => renderPlatforms(game))
+  gameList.append(button)
 })
 
 
 
+const platformsList = document.getElementById("platforms-list")
+
+const renderPlatforms = (game) => {
+  if (!platformsList || !game) return
+  platformsList.textContent = ""
+
+  game.platforms.forEach((platform) => {
+    const item = document.createElement("li")
+    item.textContent = platform
+    platformsList.append(item)
+  })
+}

@@ -13,3 +13,4 @@
 @import url("components/cards.css") layer(components);
 @import url("components/badge.css") layer(components);
 @import url("components/table.css") layer(components);
+@import url("components/platforms.css") layer(components);
