@@ -104,7 +104,9 @@
             <div class="game-description-wrapper">
               <p id="short-desc"></p>
             </div>
-            <div class="game-meta-and-links" id="game-links">
+
+            //TODO: fix this, should not be part of the DOM
+            <div class="game-meta-and-links" hidden id="game-links">
               <div id="multiplayer-badge" class="multiplayer-badge">
                 <span id="icon-wrapper" class="multiplayer-icon"></span>
                 <span id="label-wrapper">
@@ -124,6 +126,15 @@
                 </button>
               </div>
             </div>
+            // Read more btn
+
+            <div class="game-actions">
+              <button class="read-more-btn" id="read-more">
+                <span class="label-wrapper-read-more"> Read More </span>
+                <span class="read-more-icon"></span>
+              </button>
+            </div>
+
             <div class="highscores">
               <p class="highscore-title">HIGHSCORES</p>
               <table class="highscore-table">

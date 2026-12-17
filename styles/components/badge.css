@@ -35,6 +35,10 @@
   gap: var(--space-32);
 }
 
+.game-meta-and-links[hidden] {
+  display: none;
+}
+
 .multiplayer-icon {
   content: url(../../assets/images/multiplayer-icon.svg);
 }

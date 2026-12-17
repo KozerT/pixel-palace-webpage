@@ -61,6 +61,10 @@ img {
   position: relative;
 }
 
+.game-actions {
+  display: flex;
+}
+
 @media (min-width: 768px) {
   .game-showcase {
     /* display: flex; */

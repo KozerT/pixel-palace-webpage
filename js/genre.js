@@ -16,22 +16,4 @@ filteredGames.forEach((game) => {
   itemsList.append(createNavButton(game))
 })
 
-//TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
-const imageTest = document.querySelector("#image-test-only")
-
-const replaceImageUrlGenre = (game) => `../assets/${game.image}`
-
-const renderImageTest = () => {
-  filteredGames.forEach((game) => {
-    const img = document.createElement("img")
-    img.src = replaceImageUrlGenre(game)
-    img.alt = game.title
-    img.style.height = "100%"
-    img.style.width = "auto"
-    img.classList.add("image-test-only")
-
-    imageTest.append(img)
-  })
-}
-
 renderImageTest()
