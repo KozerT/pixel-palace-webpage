@@ -92,13 +92,12 @@ readMoreBtn?.addEventListener("click", () => {
 })
 
 // mobile: back button slides the card away and shows the game list again
-const showGameList = () => {
+export const closeItemCard = () => {
   gameShowCase?.classList.remove("mobile-show-detail")
 
   const previous = itemsList.querySelector(".is-selected")
   previous?.classList.remove("is-selected")
   previous?.setAttribute("aria-pressed", "false")
-  selectedGame = null
 }
 
 export const selectItem = (itemId) => {
@@ -110,12 +109,12 @@ export const selectItem = (itemId) => {
 
   // opens and closes
   if (game === selectedGame) {
-    showGameList()
+    closeItemCard()
     return
   }
 
   // when click on different game;
-  showGameList()
+  closeItemCard()
   selectedGame = game
 
   button.classList.add("is-selected")
@@ -148,7 +147,7 @@ export const renderSidebar = () => {
     itemsList.append(createNavButton(game))
   })
 
-  backButton?.addEventListener("click", showGameList)
+  backButton?.addEventListener("click", closeItemCard)
 }
 
 if (document.body.id === "home") {

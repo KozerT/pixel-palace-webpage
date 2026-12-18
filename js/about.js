@@ -1,4 +1,4 @@
-import { createNavButton, itemsList } from "./home.js"
+import { closeItemCard, createNavButton, itemsList } from "./home.js"
 
 const MEMBERS = [
   {
@@ -68,10 +68,6 @@ if (memberImage) {
   memberImageWrapper.style.objectFit = "contain"
 }
 
-if (mainAreaSection) {
-  mainAreaSection.style.height = "450px"
-}
-
 if (releaseYearBadge) {
   releaseYearBadge.style.display = "none"
 }
@@ -94,9 +90,12 @@ const selectMember = (memberId) => {
   const button = document.getElementById(`game-${memberId}`)
   if (!member || !button) return
 
-  const previous = itemsList.querySelector(".is-selected")
-  previous?.classList.remove("is-selected")
-  previous?.setAttribute("aria-pressed", "false")
+  if (button.classList.contains("is-selected")) {
+    closeItemCard()
+    return
+  }
+
+  closeItemCard()
 
   button.classList.add("is-selected")
   button.setAttribute("aria-pressed", "true")
