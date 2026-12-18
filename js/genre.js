@@ -16,8 +16,22 @@ filteredGames.forEach((game) => {
   itemsList.append(createNavButton(game))
 })
 
-const filteredScores = allGames.filter((game) => game.highscores === highscores)
+const sortedHighscores = [...game.highscores].sort(
+  (a, b) => a.score - b.score
+)
 
+const scoreBody = document.querySelector(".score-body")
+const renderHighscores = (game) => {
+  if (!scoreBody) return
+
+  scoreBody.replaceChildren()
+
+  const sortedHighscores = [...game.highscores].sort(
+  (a, b) => b.score - a.score)
+}
+
+
+console.log(renderHighscores(game))
 
 
 //TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
