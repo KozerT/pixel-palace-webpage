@@ -9,13 +9,17 @@ const releaseYearText = document.querySelector(".release-year-badge-text")
 const multiplayerStatus = document.querySelector("#multiplayer-status")
 const shortGenreLink = document.querySelector("#short-genre-link")
 const shortGenreText = document.querySelector("#short-genre-text")
+const readMoreBtn = document.querySelector("#read-more")
+const gameMetadata = document.querySelector("#game-metadata")
 
 export const itemsList = document.querySelector("#home-side-nav")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
 
+// Mutable state vars, that are changing across the page
 let selectedGame = null
+let isReadMoreOpen = false
 
 // to create a Score Row:
 const createScoreRow = ({ player, score }, index) => {
@@ -42,7 +46,6 @@ const fillHighScores = (highscores) => {
   scoreBody.innerHTML = rows
 }
 
-// this is generic function, we can use it for all game cards and for the about-us page;
 const fillNavCard = (item) => {
   if (gameCardImage) {
     gameCardImage.src = `${ROOT}assets/${item.image}`
@@ -71,9 +74,22 @@ const fillGameDetails = (game) => {
   }
 
   if (game.genre) createGenreLink(game.genre)
-  // for genre page only
-  if (Array.isArray(game.highscores)) fillHighScores(game.highscores)
 }
+
+const openReadMoreContainer = (isOpen) => {
+  isReadMoreOpen = isOpen
+  gameMetadata?.classList.toggle("is-hidden", !isOpen)
+  readMoreBtn.setAttribute("aria-expanded", isOpen ? "true" : "false")
+
+  //TODO:  logic for short description goes here. Smth like a render description for
+  // selectedGame holds a game object.
+  if (isOpen && Array.isArray(selectedGame.highscores))
+    fillHighScores(selectedGame.highscores)
+}
+
+readMoreBtn?.addEventListener("click", () => {
+  openReadMoreContainer(!isReadMoreOpen)
+})
 
 // mobile: back button slides the card away and shows the game list again
 const showGameList = () => {
