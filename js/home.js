@@ -171,7 +171,7 @@ export const selectItem = (itemId) => {
 
   fillNavCard(selectedGame)
   fillGameDetails(selectedGame)
-
+  fillKeyGameDetails(selectedGame)
   // mobile: slide the game card
   gameShowCase?.classList.add("mobile-show-detail")
 }
