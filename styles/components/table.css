@@ -1,14 +1,13 @@
 .highscores {
     display: flex;
+    flex: 1 auto;
     flex-direction: column;
-    margin-top: var(--space-10);
     color: var(--color-on-surface);
     background-color: var(--color-surface-container);
     border: 1px solid var(--color-surface-high);
     border-radius: var(--radius-4);
     padding: var(--space-16);
     height: fit-content;
-    z-index: 2;
 }
 
 .highscore-table {
