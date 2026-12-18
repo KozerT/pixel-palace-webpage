@@ -36,11 +36,21 @@
 
 .player-header {
     text-align: left;
+ 
+    & > span {
+    text-transform: uppercase;
+    }
 }
 
 .score-header {
     text-align: right;
+
+    & > span {
+    text-transform: uppercase;
+    }
 }
+
+
 
 .score-1, .score-2 {
     border-width: 0 0 1px;
