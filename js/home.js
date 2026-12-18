@@ -107,8 +107,7 @@ export const selectItem = (itemId) => {
   const button = document.getElementById(`game-${itemId}`)
   if (!game || !button) return
 
-  // opens and closes
-  if (game === selectedGame) {
+  if (button.classList.contains("is-selected")) {
     closeItemCard()
     return
   }
