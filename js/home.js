@@ -36,12 +36,16 @@ const fillHighScores = (highscores) => {
   const scoreBody = document.querySelector(".score-body")
   if (!scoreBody) return
 
+  const sortedHighscores = [...highscores].sort(
+  (a, b) => b.score - a.score
+)
+
   let rows = ""
-  if (highscores.length === 0) {
+  if (sortedHighscores.length === 0) {
     rows = `<tr><td class="player">No highscores yet</td></tr>`
   }
 
-  highscores.forEach((highscore, index) => {
+  sortedHighscores.forEach((highscore, index) => {
     rows = rows + createScoreRow(highscore, index)
   })
 
