@@ -134,9 +134,3 @@ const renderSidebar = () => {
 }
 
 renderSidebar()
-
-const isDesktop = window.matchMedia("(min-width: 768px)").matches
-
-if (isDesktop && MEMBERS.length > 0) {
-  selectMember(MEMBERS[0].id)
-}
