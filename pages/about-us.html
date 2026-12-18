@@ -12,7 +12,7 @@
     />
     <link rel="stylesheet" href="../styles/main.css" />
     <script type="module" src="../js/navigation.js"></script>
-    <script type="module" src="../js/index.js"></script>
+    <script type="module" src="../js/about.js"></script>
     <title>Document</title>
   </head>
   <body id="about">
@@ -66,7 +66,7 @@
           <div class="background-overlay"></div>
           <section class="game-selector">
             <div class="section-heading-wrapper">
-              <h2 class="select-game">SELECT GAME</h2>
+              <h2 class="select-game">SELECT CHARACTER</h2>
             </div>
             <div class="games" id="home-side-nav"></div>
           </section>
@@ -76,6 +76,43 @@
               <span>LET'S PLAY A GAME</span>
             </h2>
           </section>
+        </div>
+        <div class="game-showcase">
+          <article id="state-short-summary" class="game-card">
+            <div class="detail-navigation">
+              <button class="back-button">
+                <span class="icon-back"></span>
+                <span>Back</span>
+              </button>
+            </div>
+            <div class="game-heading-layout">
+              <div class="game-image-wrapper">
+                <img id="card-img" />
+              </div>
+              <div class="game-heading">
+                <div class="release-year-badge"><p></p></div>
+                <h2 id="short-title" class="short-title">Meet the team</h2>
+              </div>
+            </div>
+            <div class="game-description-wrapper">
+              <p id="short-desc"></p>
+            </div>
+            <div class="game-meta-and-links" id="game-links">
+              <div id="multiplayer-badge" class="multiplayer-badge">
+                <span id="icon-wrapper" class="multiplayer-icon"></span>
+                <span id="label-wrapper">
+                  <span id="multiplayer-status"></span>
+                </span>
+              </div>
+
+              <div class="game-actions">
+                <button class="read-more-btn" id="read-more-btn">
+                  <span class="label-wrapper-read-more">See Github</span>
+                  <span class="read-more-icon"></span>
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
       <!-- <section class="image-test-only" id="image-test-only"></section> -->

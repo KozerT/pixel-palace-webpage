@@ -1,4 +1,4 @@
-const ROOT = document.body.id === "home" ? "./" : "../"
+export const ROOT = document.body.id === "home" ? "./" : "../"
 
 export const PAGES = {
   home: { name: "Home", url: `${ROOT}index.html` },
