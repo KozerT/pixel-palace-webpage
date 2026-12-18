@@ -11,6 +11,7 @@
   border: 1px solid var(--color-surface-high);
   border-radius: var(--space-4);
   color: var(--color-on-surface);
+  cursor: pointer;
 
   &:hover {
     border: 1px solid var(--color-arcade-purple);
