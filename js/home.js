@@ -1,81 +1,157 @@
+import { PAGES, ROOT } from "./navigation.js"
+
 const gameShowCase = document.querySelector(".game-showcase")
 const backButton = document.querySelector("#btn-back-to-menu")
-export const gameList = document.querySelector("#home-side-nav")
+const gameCardImage = document.querySelector("#card-img")
+const shortTitle = document.querySelector("#short-title")
+const shortDescription = document.querySelector("#short-desc")
+const releaseYearText = document.querySelector(".release-year-badge-text")
+const multiplayerStatus = document.querySelector("#multiplayer-status")
+const shortGenreLink = document.querySelector("#short-genre-link")
+const shortGenreText = document.querySelector("#short-genre-text")
+const readMoreBtn = document.querySelector("#read-more")
+const gameMetadata = document.querySelector("#game-metadata")
+
+export const itemsList = document.querySelector("#home-side-nav")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
 
+// Mutable state vars, that are changing across the page
 let selectedGame = null
+let isReadMoreOpen = false
 
-export const selectGame = (gameId) => {
-  if (!gameList) return
+// to create a Score Row:
+const createScoreRow = ({ player, score }, index) => {
+  return `<tr class="score-${index + 1}">
+    <td class="player">${player}</td>
+    <td class="score">${score.toLocaleString("en-US")}</td>
+  </tr>`
+}
 
-  // find better here then filter, bc find returns first matching object, but filter returns array of matching objects;
-  const game = allGames.find((item) => item.id === gameId)
-  const button = document.getElementById(`game-${gameId}`)
-  if (!game || !button) return
+// to populate highscores inside the table
+const fillHighScores = (highscores) => {
+  const scoreBody = document.querySelector(".score-body")
+  if (!scoreBody) return
 
-  selectedGame = game
+  let rows = ""
+  if (highscores.length === 0) {
+    rows = `<tr><td class="player">No highscores yet</td></tr>`
+  }
 
-  const previous = gameList.querySelector(".is-selected")
+  highscores.forEach((highscore, index) => {
+    rows = rows + createScoreRow(highscore, index)
+  })
+
+  scoreBody.innerHTML = rows
+}
+
+const fillNavCard = (item) => {
+  if (gameCardImage) {
+    gameCardImage.src = `${ROOT}assets/${item.image}`
+    gameCardImage.alt = item.title
+  }
+
+  if (shortTitle) shortTitle.textContent = item.title
+  if (shortDescription) shortDescription.textContent = item.description
+}
+
+const createGenreLink = (genre) => {
+  if (!shortGenreLink || !shortGenreText) return
+  Object.values(PAGES).forEach((page) => {
+    if (page.url.includes(genre)) {
+      shortGenreLink.href = page.url
+      shortGenreText.textContent = page.name
+    }
+  })
+}
+
+const fillGameDetails = (game) => {
+  if (releaseYearText) releaseYearText.textContent = game.year
+
+  if (multiplayerStatus) {
+    multiplayerStatus.textContent = `Multiplayer: ${game.isMultiplayer ? "Yes" : "No"}`
+  }
+
+  if (game.genre) createGenreLink(game.genre)
+}
+
+const openReadMoreContainer = (isOpen) => {
+  isReadMoreOpen = isOpen
+  gameMetadata?.classList.toggle("is-hidden", !isOpen)
+  readMoreBtn.setAttribute("aria-expanded", isOpen ? "true" : "false")
+
+  //TODO:  logic for short description goes here. Smth like a render description for
+  // selectedGame holds a game object.
+  if (isOpen && Array.isArray(selectedGame.highscores))
+    fillHighScores(selectedGame.highscores)
+}
+
+readMoreBtn?.addEventListener("click", () => {
+  openReadMoreContainer(!isReadMoreOpen)
+})
+
+// mobile: back button slides the card away and shows the game list again
+export const closeItemCard = () => {
+  gameShowCase?.classList.remove("mobile-show-detail")
+
+  const previous = itemsList.querySelector(".is-selected")
   previous?.classList.remove("is-selected")
   previous?.setAttribute("aria-pressed", "false")
+}
+
+export const selectItem = (itemId) => {
+  if (!itemsList) return
+
+  const game = allGames.find((item) => item.id === itemId)
+  const button = document.getElementById(`game-${itemId}`)
+  if (!game || !button) return
+
+  if (button.classList.contains("is-selected")) {
+    closeItemCard()
+    return
+  }
+
+  // when click on different game;
+  closeItemCard()
+  selectedGame = game
+
+  if (Array.isArray(selectedGame.highscores))
+    fillHighScores(selectedGame.highscores)
 
   button.classList.add("is-selected")
   button.setAttribute("aria-pressed", "true")
 
-  console.log(selectedGame)
+  fillNavCard(selectedGame)
+  fillGameDetails(selectedGame)
 
-  // mobile: slide the game card in (genre pages have no card yet, hence ?.)
+  // mobile: slide the game card
   gameShowCase?.classList.add("mobile-show-detail")
 }
 
-export const createGameButton = (game) => {
+export const createNavButton = (item) => {
   const button = document.createElement("button")
   button.className = "side-button"
-  button.id = `game-${game.id}`
+  button.id = `game-${item.id}`
   const buttonParagraph = document.createElement("p")
 
   buttonParagraph.className = "side-btn-text"
-  buttonParagraph.textContent = game.title
+  buttonParagraph.textContent = item.title
   button.append(buttonParagraph)
 
-  button.addEventListener("click", () => selectGame(game.id))
+  button.addEventListener("click", () => selectItem(item.id))
 
   return button
 }
 
-// mobile: back button slides the card away and shows the game list again
-const showGameList = () => {
-  gameShowCase?.classList.remove("mobile-show-detail")
-}
-
-//TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
-const imageTest = document.querySelector("#image-test-only")
-const replaceImageUrlRoot = (game) => `./assets/${game.image}`
-
-const renderImageTest = () => {
-  allGames.forEach((game) => {
-    const img = document.createElement("img")
-    img.src = replaceImageUrlRoot(game)
-    img.alt = game.title
-    img.style.height = "100%"
-    img.style.width = "auto"
-    img.classList.add("image-test-only")
-
-    imageTest.append(img)
-  })
-}
-
 export const renderSidebar = () => {
   allGames.forEach((game) => {
-    gameList.append(createGameButton(game))
+    itemsList.append(createNavButton(game))
   })
 
-  backButton?.addEventListener("click", showGameList)
+  backButton?.addEventListener("click", closeItemCard)
 }
 
 if (document.body.id === "home") {
   renderSidebar()
-  renderImageTest()
 }

@@ -1,4 +1,6 @@
-import { allGames, createGameButton } from "./home.js"
+import { allGames, createNavButton, itemsList } from "./home.js"
+
+const genreHeading = document.querySelector(".showcase-greeting")
 
 const page = document.body.id
 let genre = ""
@@ -12,28 +14,12 @@ if (page === "platformers") {
 }
 const filteredGames = allGames.filter((game) => game.genre === genre)
 
-filteredGames.forEach((game) => {
-  gameList.append(createGameButton(game))
-})
+const genreName = filteredGames[0]?.genre
 
-//TODO: this would be part of the object displaying functionality, image test for testing purpose only , so you can see it works
-const imageTest = document.querySelector("#image-test-only")
-
-const replaceImageUrlGenre = (game) => `../assets/${game.image}`
-
-const platformsList = document.getElementById("platforms-list")
-
-const renderImageTest = () => {
-  filteredGames.forEach((game) => {
-    const img = document.createElement("img")
-    img.src = replaceImageUrlGenre(game)
-    img.alt = game.title
-    img.style.height = "100%"
-    img.style.width = "auto"
-    img.classList.add("image-test-only")
-
-    imageTest.append(img)
-  })
+if (genreHeading && genreName) {
+  genreHeading.textContent = `< ${genreName.toUpperCase()}`
 }
 
-renderImageTest()
+filteredGames.forEach((game) => {
+  itemsList.append(createNavButton(game))
+})

@@ -8,13 +8,13 @@
 }
 
 .game-showcase {
-  display: flex;
+  display: none;
   justify-content: center;
-  visibility: hidden;
+  padding-block: var(--space-24);
 }
 
 .game-showcase.mobile-show-detail {
-  visibility: visible;
+  display: flex;
   animation: slide-in-from-left var(--dur-slide) ease-out;
 }
 @keyframes slide-in-from-left {
@@ -34,7 +34,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-20);
-  padding-block: var(--space-6);
 }
 
 .game-image-wrapper {
@@ -62,13 +61,18 @@ img {
   position: relative;
 }
 
+.game-actions {
+  display: flex;
+}
+
 @media (min-width: 768px) {
   .game-showcase {
-    display: flex;
+    /* display: flex; */
     flex: 1;
     justify-content: center;
-    align-items: center;
-    visibility: visible;
+    align-items: flex-start;
+    padding-block: var(--space-40);
+    /* visibility: visible; */
   }
 
   .game-showcase.mobile-show-detail {
@@ -93,8 +97,11 @@ img {
     flex: 0 0 33%;
   }
 
-  .showcase-intro-layout,
   .back-button {
+    display: none;
+  }
+
+  .game-showcase-section:has(.mobile-show-detail) .showcase-intro-layout {
     display: none;
   }
 }
