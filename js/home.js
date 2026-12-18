@@ -13,6 +13,7 @@ const readMoreBtn = document.querySelector("#read-more")
 const readMoreLabel = document.querySelector(".label-wrapper-read-more")
 const gameMetadata = document.querySelector("#game-metadata")
 const keyGameDetails = document.querySelector("#key-game-details")
+const platformsList = document.querySelector("#platforms-list")
 
 export const itemsList = document.querySelector("#home-side-nav")
 
@@ -36,9 +37,7 @@ const fillHighScores = (highscores) => {
   const scoreBody = document.querySelector(".score-body")
   if (!scoreBody) return
 
-  const sortedHighscores = [...highscores].sort(
-  (a, b) => b.score - a.score
-)
+  const sortedHighscores = [...highscores].sort((a, b) => b.score - a.score)
 
   let rows = ""
   if (sortedHighscores.length === 0) {
@@ -50,6 +49,19 @@ const fillHighScores = (highscores) => {
   })
 
   scoreBody.innerHTML = rows
+}
+
+const fillPlatformsList = (game) => {
+  if (!platformsList) return
+
+  platformsList.textContent = ""
+
+  game.platforms.forEach((platform) => {
+    const listItem = document.createElement("li")
+    console.log(listItem)
+    listItem.textContent = platform
+    platformsList.append(listItem)
+  })
 }
 
 const fillNavCard = (item) => {
@@ -127,8 +139,9 @@ const openReadMoreContainer = (isOpen) => {
   //TODO:  logic for short description goes here. Smth like a render description for
   if (isOpen && selectedGame) {
     fillKeyGameDetails(selectedGame)
+    fillPlatformsList(selectedGame)
   }
-  // selectedGame holds a game object.
+
   if (isOpen && Array.isArray(selectedGame.highscores)) {
     fillHighScores(selectedGame.highscores)
   }
@@ -172,7 +185,7 @@ export const selectItem = (itemId) => {
   fillNavCard(selectedGame)
   fillGameDetails(selectedGame)
   fillKeyGameDetails(selectedGame)
-  // mobile: slide the game card
+  fillPlatformsList(selectedGame)
   gameShowCase?.classList.add("mobile-show-detail")
 }
 
