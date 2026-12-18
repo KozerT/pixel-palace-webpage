@@ -20,11 +20,9 @@ export const itemsList = document.querySelector("#home-side-nav")
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
 
-// Mutable state vars, that are changing across the page
 let selectedGame = null
 let isReadMoreOpen = false
 
-// to create a Score Row:
 const createScoreRow = ({ player, score }, index) => {
   return `<tr class="score-${index + 1}">
     <td class="player">${player}</td>
@@ -32,7 +30,20 @@ const createScoreRow = ({ player, score }, index) => {
   </tr>`
 }
 
-// to populate highscores inside the table
+const trimmedDescription = (text) => {
+  if (!text || text.length <= 150) return text
+
+  return `${text.slice(0, 150)}...`
+}
+
+const renderDescription = () => {
+  if (!selectedGame || !shortDescription) return
+
+  shortDescription.textContent = isReadMoreOpen
+    ? selectedGame.description
+    : trimmedDescription(selectedGame.description)
+}
+
 const fillHighScores = (highscores) => {
   const scoreBody = document.querySelector(".score-body")
   if (!scoreBody) return
@@ -71,7 +82,7 @@ const fillNavCard = (item) => {
   }
 
   if (shortTitle) shortTitle.textContent = item.title
-  if (shortDescription) shortDescription.textContent = item.description
+  renderDescription()
 }
 
 const fillKeyGameDetails = (game) => {
@@ -136,7 +147,8 @@ const openReadMoreContainer = (isOpen) => {
   if (readMoreLabel)
     readMoreLabel.textContent = isOpen ? "Read Less" : "Read More"
 
-  //TODO:  logic for short description goes here. Smth like a render description for
+  renderDescription()
+
   if (isOpen && selectedGame) {
     fillKeyGameDetails(selectedGame)
     fillPlatformsList(selectedGame)
@@ -183,6 +195,7 @@ export const selectItem = (itemId) => {
   button.setAttribute("aria-pressed", "true")
 
   fillNavCard(selectedGame)
+  renderDescription()
   fillGameDetails(selectedGame)
   fillKeyGameDetails(selectedGame)
   fillPlatformsList(selectedGame)
