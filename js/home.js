@@ -11,6 +11,7 @@ const shortGenreLink = document.querySelector("#short-genre-link")
 const shortGenreText = document.querySelector("#short-genre-text")
 const readMoreBtn = document.querySelector("#read-more")
 const gameMetadata = document.querySelector("#game-metadata")
+const keyGameDetails = document.querySelector("#key-game-details")
 
 export const itemsList = document.querySelector("#home-side-nav")
 
@@ -56,6 +57,41 @@ const fillNavCard = (item) => {
   if (shortDescription) shortDescription.textContent = item.description
 }
 
+const fillKeyGameDetails = (game) => {
+  if (!keyGameDetails) return
+
+  keyGameDetails.textContent = ""
+
+  const details = [
+    { title: "Developer", value: game.developer },
+    {
+      title: "Max Players",
+      value: `${game.maxPlayers} ${game.maxPlayers === 1 ? "player" : "players"}`,
+    },
+    {
+      title: "Sequel",
+      value: game.sequel === null ? "No sequel" : game.sequel,
+    },
+  ]
+
+  const gameMetadataContainers = details.map(({ title, value }) => {
+    const div = document.createElement("div")
+    div.className = "key-game-metadata"
+
+    const heading = document.createElement("h3")
+    heading.className = "metadata-title"
+    heading.textContent = title
+
+    const paragraph = document.createElement("p")
+    paragraph.textContent = value
+
+    div.append(heading, paragraph)
+    return div
+  })
+
+  keyGameDetails.append(...gameMetadataContainers)
+}
+
 const createGenreLink = (genre) => {
   if (!shortGenreLink || !shortGenreText) return
   Object.values(PAGES).forEach((page) => {
@@ -82,9 +118,13 @@ const openReadMoreContainer = (isOpen) => {
   readMoreBtn.setAttribute("aria-expanded", isOpen ? "true" : "false")
 
   //TODO:  logic for short description goes here. Smth like a render description for
+  if (isOpen && selectedGame) {
+    fillKeyGameDetails(selectedGame)
+  }
   // selectedGame holds a game object.
-  if (isOpen && Array.isArray(selectedGame.highscores))
+  if (isOpen && Array.isArray(selectedGame.highscores)) {
     fillHighScores(selectedGame.highscores)
+  }
 }
 
 readMoreBtn?.addEventListener("click", () => {
