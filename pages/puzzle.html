@@ -63,6 +63,7 @@
         />
       </section>
       <section class="game-showcase-section">
+        <!-- left coloumn -->
         <div class="game-selector-background">
           <div class="background-overlay"></div>
           <section class="game-selector">
@@ -71,15 +72,74 @@
             </div>
             <div class="games" id="home-side-nav"></div>
           </section>
-          <section class="showcase-intro-layout">
-            <h2 class="showcase-greeting">
-              <span> &lt; HELLO! <br /></span>
-              <span>LET'S PLAY A GAME</span>
-            </h2>
-          </section>
+        </div>
+        <!-- right coloumn message-->
+        <section class="showcase-intro-layout">
+          <h2 class="showcase-greeting"></h2>
+        </section>
+
+        <!-- rihgt colomn cards  -->
+        <div class="game-showcase">
+          <article id="state-short-summary" class="game-card">
+            <div class="detail-navigation">
+              <button class="back-button" id="btn-back-to-menu" type="button">
+                <span class="icon-back"></span>
+                <span>Back</span>
+              </button>
+            </div>
+            <div class="game-heading-layout">
+              <div class="game-image-wrapper">
+                <img id="card-img" alt="" height="100%" width="auto" />
+              </div>
+              <div class="game-heading">
+                <div class="release-year-badge">
+                  <p class="release-year-badge-text"></p>
+                </div>
+                <h2 id="short-title" class="short-title"></h2>
+              </div>
+            </div>
+            <div class="game-description-wrapper">
+              <p id="short-desc"></p>
+            </div>
+            <div class="game-actions">
+              <button class="read-more-btn" id="read-more">
+                <span class="label-wrapper-read-more"> Read More </span>
+                <span class="read-more-icon"></span>
+              </button>
+            </div>
+
+            <div class="game-metadata-container is-hidden" id="game-metadata">
+              <div class="highscores">
+                <p class="highscore-title">HIGHSCORES</p>
+                <table class="highscore-table">
+                  <tr class="column-headings">
+                    <th class="player-header">
+                      <span>PLAYER</span>
+                    </th>
+                    <th class="score-header">
+                      <span>SCORE</span>
+                    </th>
+                  </tr>
+                  <tbody class="score-body">
+                    <tr class="score-1">
+                      <td class="player"></td>
+                      <td class="score"></td>
+                    </tr>
+                    <tr class="score-2">
+                      <td class="player"></td>
+                      <td class="score"></td>
+                    </tr>
+                    <tr class="score-3">
+                      <td class="player"></td>
+                      <td class="score"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
-      <!-- <section class="image-test-only" id="image-test-only"></section> -->
     </main>
     <footer>
       <div class="copy">RETRO.ARCADE © · GAME ON!</div>

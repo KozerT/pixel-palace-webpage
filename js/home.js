@@ -2,12 +2,24 @@ import { PAGES, ROOT } from "./navigation.js"
 
 const gameShowCase = document.querySelector(".game-showcase")
 const backButton = document.querySelector("#btn-back-to-menu")
+const gameCardImage = document.querySelector("#card-img")
+const shortTitle = document.querySelector("#short-title")
+const shortDescription = document.querySelector("#short-desc")
+const releaseYearText = document.querySelector(".release-year-badge-text")
+const multiplayerStatus = document.querySelector("#multiplayer-status")
+const shortGenreLink = document.querySelector("#short-genre-link")
+const shortGenreText = document.querySelector("#short-genre-text")
+const readMoreBtn = document.querySelector("#read-more")
+const gameMetadata = document.querySelector("#game-metadata")
+
 export const itemsList = document.querySelector("#home-side-nav")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
 
+// Mutable state vars, that are changing across the page
 let selectedGame = null
+let isReadMoreOpen = false
 
 // to create a Score Row:
 const createScoreRow = ({ player, score }, index) => {
@@ -34,48 +46,58 @@ const fillHighScores = (highscores) => {
   scoreBody.innerHTML = rows
 }
 
-// this is generic function, we can use it for all game cards and for the about-us page;
 const fillNavCard = (item) => {
-  const image = document.querySelector("#card-img")
-  image.src = `${ROOT}assets/${item.image}`
-  image.alt = item.title
+  if (gameCardImage) {
+    gameCardImage.src = `${ROOT}assets/${item.image}`
+    gameCardImage.alt = item.title
+  }
 
-  document.querySelector("#short-title").textContent = item.title
-
-  document.querySelector("#short-desc").textContent = item.description
+  if (shortTitle) shortTitle.textContent = item.title
+  if (shortDescription) shortDescription.textContent = item.description
 }
 
 const createGenreLink = (genre) => {
-  const link = document.querySelector("#short-genre-link")
-  const linkText = document.querySelector("#short-genre-text")
-
+  if (!shortGenreLink || !shortGenreText) return
   Object.values(PAGES).forEach((page) => {
     if (page.url.includes(genre)) {
-      link.href = page.url
-      linkText.textContent = page.name
+      shortGenreLink.href = page.url
+      shortGenreText.textContent = page.name
     }
   })
 }
 
-// only for games pages
 const fillGameDetails = (game) => {
-  document.querySelector(".release-year-badge-text").textContent = game.year
-  document.querySelector("#multiplayer-status").textContent =
-    `Multiplayer: ${game.isMultiplayer ? "Yes" : "No"}`
+  if (releaseYearText) releaseYearText.textContent = game.year
 
-  createGenreLink(game.genre)
-  fillHighScores(game.highscores)
+  if (multiplayerStatus) {
+    multiplayerStatus.textContent = `Multiplayer: ${game.isMultiplayer ? "Yes" : "No"}`
+  }
+
+  if (game.genre) createGenreLink(game.genre)
 }
 
+const openReadMoreContainer = (isOpen) => {
+  isReadMoreOpen = isOpen
+  gameMetadata?.classList.toggle("is-hidden", !isOpen)
+  readMoreBtn.setAttribute("aria-expanded", isOpen ? "true" : "false")
+
+  //TODO:  logic for short description goes here. Smth like a render description for
+  // selectedGame holds a game object.
+  if (isOpen && Array.isArray(selectedGame.highscores))
+    fillHighScores(selectedGame.highscores)
+}
+
+readMoreBtn?.addEventListener("click", () => {
+  openReadMoreContainer(!isReadMoreOpen)
+})
+
 // mobile: back button slides the card away and shows the game list again
-const showGameList = () => {
+export const closeItemCard = () => {
   gameShowCase?.classList.remove("mobile-show-detail")
 
   const previous = itemsList.querySelector(".is-selected")
   previous?.classList.remove("is-selected")
   previous?.setAttribute("aria-pressed", "false")
-
-  selectedGame = null
 }
 
 export const selectItem = (itemId) => {
@@ -85,15 +107,17 @@ export const selectItem = (itemId) => {
   const button = document.getElementById(`game-${itemId}`)
   if (!game || !button) return
 
-  // opens and closes
-  if (game === selectedGame) {
-    showGameList()
+  if (button.classList.contains("is-selected")) {
+    closeItemCard()
     return
   }
 
   // when click on different game;
-  showGameList()
+  closeItemCard()
   selectedGame = game
+
+  if (Array.isArray(selectedGame.highscores))
+    fillHighScores(selectedGame.highscores)
 
   button.classList.add("is-selected")
   button.setAttribute("aria-pressed", "true")
@@ -125,7 +149,7 @@ export const renderSidebar = () => {
     itemsList.append(createNavButton(game))
   })
 
-  backButton?.addEventListener("click", showGameList)
+  backButton?.addEventListener("click", closeItemCard)
 }
 
 if (document.body.id === "home") {
