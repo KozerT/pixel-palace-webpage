@@ -10,6 +10,7 @@ const multiplayerStatus = document.querySelector("#multiplayer-status")
 const shortGenreLink = document.querySelector("#short-genre-link")
 const shortGenreText = document.querySelector("#short-genre-text")
 const readMoreBtn = document.querySelector("#read-more")
+const readMoreLabel = document.querySelector(".label-wrapper-read-more")
 const gameMetadata = document.querySelector("#game-metadata")
 const keyGameDetails = document.querySelector("#key-game-details")
 
@@ -116,6 +117,8 @@ const openReadMoreContainer = (isOpen) => {
   isReadMoreOpen = isOpen
   gameMetadata?.classList.toggle("is-hidden", !isOpen)
   readMoreBtn.setAttribute("aria-expanded", isOpen ? "true" : "false")
+  if (readMoreLabel)
+    readMoreLabel.textContent = isOpen ? "Read Less" : "Read More"
 
   //TODO:  logic for short description goes here. Smth like a render description for
   if (isOpen && selectedGame) {
