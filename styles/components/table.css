@@ -1,67 +1,66 @@
 .highscores {
-    display: flex;
-    flex: 1 auto;
-    flex-direction: column;
-    color: var(--color-on-surface);
-    background-color: var(--color-surface-container);
-    border: 1px solid var(--color-surface-high);
-    border-radius: var(--radius-4);
-    padding: var(--space-16);
-    height: fit-content;
+  display: flex;
+  flex: 1 auto;
+  flex-direction: column;
+  color: var(--color-on-surface);
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-surface-high);
+  border-radius: var(--radius-4);
+  padding: var(--space-16);
+  height: fit-content;
 }
 
 .highscore-table {
-    border-collapse: collapse;
-    line-height: var(--space-40);
-    font-family: var(--font-sans);
+  border-collapse: collapse;
+  line-height: var(--space-40);
+  font-family: var(--font-sans);
 }
 
 .highscore-title {
-    text-align: left;
-    font-family: var(--font-sans);
-    font-size: var(--font-size-20);
-    letter-spacing: 1px;
-    line-height: var(--space-40);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-20);
+  letter-spacing: 1px;
+  line-height: var(--space-40);
 }
 
 .column-headings {
-    border-width: 0 0 1px;
-    border-style: solid;
-    border-color: rgb(from var(--color-on-surface) r g b / 35%);
-    font-size: var(--font-size-12);
-    color: var(--color-on-surface-variant);
-    letter-spacing: 2px;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: rgb(from var(--color-on-surface) r g b / 35%);
+  font-size: var(--font-size-12);
+  color: var(--color-on-surface-variant);
+  letter-spacing: 2px;
 }
 
 .player-header {
-    text-align: left;
- 
-    & > span {
+  text-align: left;
+
+  & > span {
     text-transform: uppercase;
-    }
+  }
 }
 
 .score-header {
-    text-align: right;
+  text-align: right;
 
-    & > span {
+  & > span {
     text-transform: uppercase;
-    }
+  }
 }
 
-
-
-.score-1, .score-2 {
-    border-width: 0 0 1px;
-    border-style: solid;
-    border-color: rgb(from var(--color-on-surface) r g b / 35%);
+.score-1,
+.score-2 {
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: rgb(from var(--color-on-surface) r g b / 35%);
 }
 
 .player {
-    text-align: left;
+  text-align: left;
 }
 
 .score {
-    text-align: right;
-    color: var(--color-primary);
+  text-align: right;
+  color: var(--color-primary);
 }

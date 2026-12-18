@@ -163,7 +163,6 @@ readMoreBtn?.addEventListener("click", () => {
   openReadMoreContainer(!isReadMoreOpen)
 })
 
-// mobile: back button slides the card away and shows the game list again
 export const closeItemCard = () => {
   gameShowCase?.classList.remove("mobile-show-detail")
 
@@ -184,7 +183,6 @@ export const selectItem = (itemId) => {
     return
   }
 
-  // when click on different game;
   closeItemCard()
   selectedGame = game
 

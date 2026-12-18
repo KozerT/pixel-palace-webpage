@@ -67,12 +67,10 @@ img {
 
 @media (min-width: 768px) {
   .game-showcase {
-    /* display: flex; */
     flex: 1;
     justify-content: center;
     align-items: flex-start;
     padding-block: var(--space-40);
-    /* visibility: visible; */
   }
 
   .game-showcase.mobile-show-detail {
