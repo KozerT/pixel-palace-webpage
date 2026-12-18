@@ -116,6 +116,9 @@ export const selectItem = (itemId) => {
   closeItemCard()
   selectedGame = game
 
+  if (Array.isArray(selectedGame.highscores))
+    fillHighScores(selectedGame.highscores)
+
   button.classList.add("is-selected")
   button.setAttribute("aria-pressed", "true")
 
