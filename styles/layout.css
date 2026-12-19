@@ -1,4 +1,3 @@
-/* Our styles goes here */
 .container {
   width: 100%;
   max-width: var(--container-max-width);
@@ -39,6 +38,17 @@
 
 .is-hidden {
   display: none;
+}
+
+.game-reference-panels {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-14);
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: var(--space-20);
 }
 
 @media (min-width: 768px) {

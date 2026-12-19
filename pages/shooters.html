@@ -63,7 +63,6 @@
         />
       </section>
       <section class="game-showcase-section">
-        <!-- left coloumn -->
         <div class="game-selector-background">
           <div class="background-overlay"></div>
           <section class="game-selector">
@@ -73,12 +72,11 @@
             <div class="games" id="home-side-nav"></div>
           </section>
         </div>
-        <!-- right coloumn message-->
+
         <section class="showcase-intro-layout">
           <h2 class="showcase-greeting"></h2>
         </section>
 
-        <!-- rihgt colomn cards  -->
         <div class="game-showcase">
           <article id="state-short-summary" class="game-card">
             <div class="detail-navigation">
@@ -109,32 +107,26 @@
             </div>
 
             <div class="game-metadata-container is-hidden" id="game-metadata">
-              <div class="highscores">
-                <p class="highscore-title">HIGHSCORES</p>
-                <table class="highscore-table">
-                  <tr class="column-headings">
-                    <th class="player-header">
-                      <span>PLAYER</span>
-                    </th>
-                    <th class="score-header">
-                      <span>SCORE</span>
-                    </th>
-                  </tr>
-                  <tbody class="score-body">
-                    <tr class="score-1">
-                      <td class="player"></td>
-                      <td class="score"></td>
+              <div class="key-game-details" id="key-game-details"></div>
+              <div class="game-reference-panels">
+                <div class="platforms-panel">
+                  <p class="platforms-title">Platforms</p>
+                  <ul class="platforms-list" id="platforms-list"></ul>
+                </div>
+                <div class="highscores">
+                  <p class="highscore-title">HIGHSCORES</p>
+                  <table class="highscore-table">
+                    <tr class="column-headings">
+                      <th class="player-header">
+                        <span>PLAYER</span>
+                      </th>
+                      <th class="score-header">
+                        <span>SCORE</span>
+                      </th>
                     </tr>
-                    <tr class="score-2">
-                      <td class="player"></td>
-                      <td class="score"></td>
-                    </tr>
-                    <tr class="score-3">
-                      <td class="player"></td>
-                      <td class="score"></td>
-                    </tr>
-                  </tbody>
-                </table>
+                    <tbody class="score-body"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </article>

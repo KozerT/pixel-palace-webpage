@@ -10,18 +10,19 @@ const multiplayerStatus = document.querySelector("#multiplayer-status")
 const shortGenreLink = document.querySelector("#short-genre-link")
 const shortGenreText = document.querySelector("#short-genre-text")
 const readMoreBtn = document.querySelector("#read-more")
+const readMoreLabel = document.querySelector(".label-wrapper-read-more")
 const gameMetadata = document.querySelector("#game-metadata")
+const keyGameDetails = document.querySelector("#key-game-details")
+const platformsList = document.querySelector("#platforms-list")
 
 export const itemsList = document.querySelector("#home-side-nav")
 
 export const allGames =
   typeof games !== "undefined" && Array.isArray(games) ? games : []
 
-// Mutable state vars, that are changing across the page
 let selectedGame = null
 let isReadMoreOpen = false
 
-// to create a Score Row:
 const createScoreRow = ({ player, score }, index) => {
   return `<tr class="score-${index + 1}">
     <td class="player">${player}</td>
@@ -29,14 +30,25 @@ const createScoreRow = ({ player, score }, index) => {
   </tr>`
 }
 
-// to populate highscores inside the table
+const trimmedDescription = (text) => {
+  if (!text || text.length <= 150) return text
+
+  return `${text.slice(0, 150)}...`
+}
+
+const renderDescription = () => {
+  if (!selectedGame || !shortDescription) return
+
+  shortDescription.textContent = isReadMoreOpen
+    ? selectedGame.description
+    : trimmedDescription(selectedGame.description)
+}
+
 const fillHighScores = (highscores) => {
   const scoreBody = document.querySelector(".score-body")
   if (!scoreBody) return
 
-  const sortedHighscores = [...highscores].sort(
-  (a, b) => b.score - a.score
-)
+  const sortedHighscores = [...highscores].sort((a, b) => b.score - a.score)
 
   let rows = ""
   if (sortedHighscores.length === 0) {
@@ -50,6 +62,19 @@ const fillHighScores = (highscores) => {
   scoreBody.innerHTML = rows
 }
 
+const fillPlatformsList = (game) => {
+  if (!platformsList) return
+
+  platformsList.textContent = ""
+
+  game.platforms.forEach((platform) => {
+    const listItem = document.createElement("li")
+    console.log(listItem)
+    listItem.textContent = platform
+    platformsList.append(listItem)
+  })
+}
+
 const fillNavCard = (item) => {
   if (gameCardImage) {
     gameCardImage.src = `${ROOT}assets/${item.image}`
@@ -57,7 +82,42 @@ const fillNavCard = (item) => {
   }
 
   if (shortTitle) shortTitle.textContent = item.title
-  if (shortDescription) shortDescription.textContent = item.description
+  renderDescription()
+}
+
+const fillKeyGameDetails = (game) => {
+  if (!keyGameDetails) return
+
+  keyGameDetails.textContent = ""
+
+  const details = [
+    { title: "Developer", value: game.developer },
+    {
+      title: "Max Players",
+      value: `${game.maxPlayers} ${game.maxPlayers === 1 ? "player" : "players"}`,
+    },
+    {
+      title: "Sequel",
+      value: game.sequel === null ? "No sequel" : game.sequel,
+    },
+  ]
+
+  const gameMetadataContainers = details.map(({ title, value }) => {
+    const div = document.createElement("div")
+    div.className = "key-game-metadata"
+
+    const heading = document.createElement("h3")
+    heading.className = "metadata-title"
+    heading.textContent = title
+
+    const paragraph = document.createElement("p")
+    paragraph.textContent = value
+
+    div.append(heading, paragraph)
+    return div
+  })
+
+  keyGameDetails.append(...gameMetadataContainers)
 }
 
 const createGenreLink = (genre) => {
@@ -84,18 +144,25 @@ const openReadMoreContainer = (isOpen) => {
   isReadMoreOpen = isOpen
   gameMetadata?.classList.toggle("is-hidden", !isOpen)
   readMoreBtn.setAttribute("aria-expanded", isOpen ? "true" : "false")
+  if (readMoreLabel)
+    readMoreLabel.textContent = isOpen ? "Read Less" : "Read More"
 
-  //TODO:  logic for short description goes here. Smth like a render description for
-  // selectedGame holds a game object.
-  if (isOpen && Array.isArray(selectedGame.highscores))
+  renderDescription()
+
+  if (isOpen && selectedGame) {
+    fillKeyGameDetails(selectedGame)
+    fillPlatformsList(selectedGame)
+  }
+
+  if (isOpen && Array.isArray(selectedGame.highscores)) {
     fillHighScores(selectedGame.highscores)
+  }
 }
 
 readMoreBtn?.addEventListener("click", () => {
   openReadMoreContainer(!isReadMoreOpen)
 })
 
-// mobile: back button slides the card away and shows the game list again
 export const closeItemCard = () => {
   gameShowCase?.classList.remove("mobile-show-detail")
 
@@ -116,7 +183,6 @@ export const selectItem = (itemId) => {
     return
   }
 
-  // when click on different game;
   closeItemCard()
   selectedGame = game
 
@@ -127,9 +193,10 @@ export const selectItem = (itemId) => {
   button.setAttribute("aria-pressed", "true")
 
   fillNavCard(selectedGame)
+  renderDescription()
   fillGameDetails(selectedGame)
-
-  // mobile: slide the game card
+  fillKeyGameDetails(selectedGame)
+  fillPlatformsList(selectedGame)
   gameShowCase?.classList.add("mobile-show-detail")
 }
 
