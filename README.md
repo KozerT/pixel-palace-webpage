@@ -15,6 +15,6 @@ Live website link: [pixel-palace-webpage](https://kozert.github.io/pixel-palace-
 
 ## Running Locally
 
-This project uses JavaScript type modules (`import`/`export`) to share functions and variables across files. Because browsers block ES modules over the `file://` protocol (CORS restrictions), avoid opening `index.html` directly ( like this - `open index.html` on macOS, or `start index.html` on Windows).
+This project uses JavaScript type modules (`import`/`export`) to share functions and variables across files. Because browsers block ES modules over the `file://` protocol (CORS restrictions), avoid opening `index.html` directly ( like `open index.html` on macOS, or `start index.html` on Windows).
 
-Instead run the project through a VS Code Live Server instead.
+Instead run the project through a VS Code Live Server.
